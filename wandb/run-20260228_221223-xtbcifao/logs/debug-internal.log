@@ -1,0 +1,7 @@
+{"time":"2026-02-28T22:12:23.159474134+08:00","level":"INFO","msg":"stream: starting","core version":"0.19.11","symlink path":"/llm_jzm/mt/openpi/wandb/run-20260228_221223-xtbcifao/logs/debug-core.log"}
+{"time":"2026-02-28T22:12:24.778503518+08:00","level":"INFO","msg":"created new stream","id":"xtbcifao"}
+{"time":"2026-02-28T22:12:24.778574956+08:00","level":"INFO","msg":"stream: started","id":"xtbcifao"}
+{"time":"2026-02-28T22:12:24.778606599+08:00","level":"INFO","msg":"handler: started","stream_id":"xtbcifao"}
+{"time":"2026-02-28T22:12:24.778619676+08:00","level":"INFO","msg":"sender: started","stream_id":"xtbcifao"}
+{"time":"2026-02-28T22:12:24.778608188+08:00","level":"INFO","msg":"writer: Do: started","stream_id":"xtbcifao"}
+{"time":"2026-02-28T22:12:25.392012933+08:00","level":"INFO","msg":"Starting system monitor"}

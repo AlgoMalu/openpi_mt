@@ -1,0 +1,16 @@
+{"time":"2026-01-28T11:11:50.121051823+08:00","level":"INFO","msg":"stream: starting","core version":"0.19.11","symlink path":"/llm_jzm/mt/openpi/wandb/run-20260128_111150-l0ducprs/logs/debug-core.log"}
+{"time":"2026-01-28T11:11:51.316478637+08:00","level":"INFO","msg":"created new stream","id":"l0ducprs"}
+{"time":"2026-01-28T11:11:51.316543916+08:00","level":"INFO","msg":"stream: started","id":"l0ducprs"}
+{"time":"2026-01-28T11:11:51.316571361+08:00","level":"INFO","msg":"handler: started","stream_id":"l0ducprs"}
+{"time":"2026-01-28T11:11:51.316600054+08:00","level":"INFO","msg":"writer: Do: started","stream_id":"l0ducprs"}
+{"time":"2026-01-28T11:11:51.31658891+08:00","level":"INFO","msg":"sender: started","stream_id":"l0ducprs"}
+{"time":"2026-01-28T11:11:51.937885251+08:00","level":"INFO","msg":"Starting system monitor"}
+{"time":"2026-01-28T11:11:52.285494877+08:00","level":"INFO","msg":"Stopping system monitor"}
+{"time":"2026-01-28T11:11:52.285593034+08:00","level":"INFO","msg":"Stopped system monitor"}
+{"time":"2026-01-28T11:11:53.254962536+08:00","level":"INFO","msg":"handler: operation stats","stats":{"operations":[{"desc":"uploading wandb-metadata.json","runtime_seconds":0.871885476,"progress":"1.8KB/1.8KB"},{"desc":"uploading requirements.txt","runtime_seconds":0.562229499,"progress":"4.3KB/4.3KB"},{"desc":"updating run config","runtime_seconds":0.490945275}],"total_operations":3}}
+{"time":"2026-01-28T11:11:54.507610229+08:00","level":"INFO","msg":"fileTransfer: Close: file transfer manager closed"}
+{"time":"2026-01-28T11:11:55.636152967+08:00","level":"INFO","msg":"stream: closing","id":"l0ducprs"}
+{"time":"2026-01-28T11:11:55.636184285+08:00","level":"INFO","msg":"handler: closed","stream_id":"l0ducprs"}
+{"time":"2026-01-28T11:11:55.636195884+08:00","level":"INFO","msg":"writer: Close: closed","stream_id":"l0ducprs"}
+{"time":"2026-01-28T11:11:55.636206443+08:00","level":"INFO","msg":"sender: closed","stream_id":"l0ducprs"}
+{"time":"2026-01-28T11:11:55.636271975+08:00","level":"INFO","msg":"stream: closed","id":"l0ducprs"}

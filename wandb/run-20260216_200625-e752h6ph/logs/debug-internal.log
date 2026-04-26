@@ -1,0 +1,24 @@
+{"time":"2026-02-16T20:06:25.598200102+08:00","level":"INFO","msg":"stream: starting","core version":"0.19.11","symlink path":"/llm_jzm/mt/openpi/wandb/run-20260216_200625-e752h6ph/logs/debug-core.log"}
+{"time":"2026-02-16T20:06:26.989559956+08:00","level":"INFO","msg":"created new stream","id":"e752h6ph"}
+{"time":"2026-02-16T20:06:26.989632632+08:00","level":"INFO","msg":"stream: started","id":"e752h6ph"}
+{"time":"2026-02-16T20:06:26.989662389+08:00","level":"INFO","msg":"writer: Do: started","stream_id":"e752h6ph"}
+{"time":"2026-02-16T20:06:26.989689759+08:00","level":"INFO","msg":"sender: started","stream_id":"e752h6ph"}
+{"time":"2026-02-16T20:06:26.98967869+08:00","level":"INFO","msg":"handler: started","stream_id":"e752h6ph"}
+{"time":"2026-02-16T20:06:27.633344112+08:00","level":"INFO","msg":"Starting system monitor"}
+{"time":"2026-02-16T20:54:54.352550796+08:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/files/fth163lernen-technical-university-of-munich/openpi/e752h6ph/file_stream\": dial tcp 35.186.228.49:443: connect: connection timed out"}
+{"time":"2026-02-16T21:27:52.724575429+08:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/files/fth163lernen-technical-university-of-munich/openpi/e752h6ph/file_stream\": dial tcp 35.186.228.49:443: connect: connection timed out"}
+{"time":"2026-02-16T21:32:53.776531841+08:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/files/fth163lernen-technical-university-of-munich/openpi/e752h6ph/file_stream\": dial tcp 35.186.228.49:443: connect: connection timed out"}
+{"time":"2026-02-16T21:36:22.672571095+08:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/files/fth163lernen-technical-university-of-munich/openpi/e752h6ph/file_stream\": dial tcp 35.186.228.49:443: connect: connection timed out"}
+{"time":"2026-02-16T21:56:22.800530254+08:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/files/fth163lernen-technical-university-of-munich/openpi/e752h6ph/file_stream\": dial tcp 35.186.228.49:443: connect: connection timed out"}
+{"time":"2026-02-16T22:44:22.288540049+08:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/files/fth163lernen-technical-university-of-munich/openpi/e752h6ph/file_stream\": dial tcp 35.186.228.49:443: connect: connection timed out"}
+{"time":"2026-02-17T02:32:06.544494337+08:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/files/fth163lernen-technical-university-of-munich/openpi/e752h6ph/file_stream\": dial tcp 35.186.228.49:443: connect: connection timed out"}
+{"time":"2026-02-17T03:19:53.744563129+08:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/files/fth163lernen-technical-university-of-munich/openpi/e752h6ph/file_stream\": dial tcp 35.186.228.49:443: connect: connection timed out"}
+{"time":"2026-02-17T03:45:37.936585029+08:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/files/fth163lernen-technical-university-of-munich/openpi/e752h6ph/file_stream\": dial tcp 35.186.228.49:443: connect: connection timed out"}
+{"time":"2026-02-17T05:18:33.869108487+08:00","level":"INFO","msg":"stream: closing","id":"e752h6ph"}
+{"time":"2026-02-17T05:18:33.869185014+08:00","level":"INFO","msg":"Stopping system monitor"}
+{"time":"2026-02-17T05:18:33.86926508+08:00","level":"INFO","msg":"Stopped system monitor"}
+{"time":"2026-02-17T05:18:35.638155983+08:00","level":"INFO","msg":"fileTransfer: Close: file transfer manager closed"}
+{"time":"2026-02-17T05:18:37.092798746+08:00","level":"INFO","msg":"handler: closed","stream_id":"e752h6ph"}
+{"time":"2026-02-17T05:18:37.092890966+08:00","level":"INFO","msg":"sender: closed","stream_id":"e752h6ph"}
+{"time":"2026-02-17T05:18:37.092886463+08:00","level":"INFO","msg":"writer: Close: closed","stream_id":"e752h6ph"}
+{"time":"2026-02-17T05:18:37.093018429+08:00","level":"INFO","msg":"stream: closed","id":"e752h6ph"}

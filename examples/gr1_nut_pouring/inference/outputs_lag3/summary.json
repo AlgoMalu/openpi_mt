@@ -1,0 +1,20 @@
+{
+  "jobs": [
+    {
+      "name": "left",
+      "policy_config": "pi05_gr1_nut_pouring_left",
+      "checkpoint_dir": "/llm_jzm/mt/openpi/checkpoints/pi05_gr1_nut_pouring_left/gr1_left_lag3_hw3_arm1/4000",
+      "dataset_dir": "/llm_jzm/mt/data/gr1_nut_pouring_left_lerobot_test",
+      "out_dir": "/llm_jzm/mt/openpi/examples/gr1_nut_pouring/inference/outputs_lag3/left_4000",
+      "selection_json": "/llm_jzm/mt/openpi/examples/gr1_nut_pouring/inference/outputs_lag3/selection_left_seed123.json"
+    },
+    {
+      "name": "right",
+      "policy_config": "pi05_gr1_nut_pouring_right",
+      "checkpoint_dir": "/llm_jzm/mt/openpi/checkpoints/pi05_gr1_nut_pouring_right/gr1_right_full_2gpu_02_01_final_step/4999",
+      "dataset_dir": "/llm_jzm/mt/data/gr1_nut_pouring_right_lerobot_test",
+      "out_dir": "/llm_jzm/mt/openpi/examples/gr1_nut_pouring/inference/outputs_lag3/right_4999",
+      "selection_json": "/llm_jzm/mt/openpi/examples/gr1_nut_pouring/inference/outputs_lag3/selection_right_seed123.json"
+    }
+  ]
+}

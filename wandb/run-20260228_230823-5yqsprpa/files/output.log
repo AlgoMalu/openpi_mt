@@ -1,0 +1,184 @@
+23:08:30.589 [I] Loaded norm stats from /llm_jzm/mt/openpi/assets/pi0_gr1_nut_pouring_left_base/gr1_nut_pouring_left (4127499:config.py:195)
+23:08:30.590 [I] data_config: DataConfig(repo_id='/llm_jzm/mt/data/gr1_nut_pouring_left_lerobot_train', asset_id='gr1_nut_pouring_left', norm_stats={'state': NormStats(mean=array([-0.73861837,  0.28066766, -0.37698179, -0.96524608, -0.4135676 ,
+       -0.02348732,  0.06848966, -0.96038961, -0.94110262, -0.95057434,
+       -0.84415597, -1.48800004,  0.93686181]), std=array([0.49001852, 0.26680708, 0.43292955, 0.38031814, 0.45813045,
+       0.2013834 , 0.24264126, 0.66169512, 0.65113556, 0.65831411,
+       0.58555329, 0.29414397, 0.22064829]), q01=array([-1.70148216, -0.02627312, -1.34099496, -1.75134456, -1.40697267,
+       -0.45973514, -0.34042885, -1.56568293, -1.5575486 , -1.56549968,
+       -1.47567662, -1.72874857,  0.52948198]), q99=array([ 1.29632707e-01,  9.25567222e-01,  1.09494494e-01, -9.72283103e-02,
+        4.37166575e-01,  4.89052679e-01,  6.08353020e-01,  5.20672174e-04,
+        3.41696693e-04,  5.57241932e-04,  7.80134194e-04, -7.25896575e-01,
+        1.17096038e+00])), 'actions': NormStats(mean=array([-0.75483984,  0.30128792, -0.38704231, -0.95263159, -0.41228661,
+       -0.01905342,  0.08194564, -1.02728784, -1.02166891, -1.0206821 ,
+       -0.97913784, -1.4838016 ,  0.99445289]), std=array([0.47474486, 0.27433056, 0.43110621, 0.36898234, 0.4625912 ,
+       0.20513658, 0.25257623, 0.70625848, 0.70706558, 0.70567042,
+       0.68476087, 0.32295513, 0.24945869]), q01=array([-1.70120658, -0.02617516, -1.34096786, -1.75141163, -1.40642954,
+       -0.45911495, -0.34214948, -1.57099986, -1.57099986, -1.57099986,
+       -1.57099974, -1.74099743,  0.60169244]), q99=array([ 1.29332205e-01,  9.30176450e-01,  1.10183038e-01, -9.54077522e-02,
+        4.40501614e-01,  4.88047200e-01,  6.08917561e-01,  6.85600075e-04,
+        6.85600075e-04,  6.85600075e-04,  6.85600099e-04, -7.12982804e-01,
+        1.22087552e+00]))}, repack_transforms=Group(inputs=[RepackTransform(structure={'observation/image': 'observation.images.ego_view', 'observation/state': 'observation.state', 'actions': 'action', 'prompt': 'prompt'})], outputs=()), data_transforms=Group(inputs=[Gr1Inputs(model_type=<ModelType.PI0: 'pi0'>)], outputs=[Gr1Outputs(action_dim=13)]), model_transforms=Group(inputs=[InjectDefaultPrompt(prompt=None), ResizeImages(height=224, width=224), TokenizePrompt(tokenizer=<openpi.models.tokenizer.PaligemmaTokenizer object at 0x7f49ed5e8810>, discrete_state_input=False), PadStatesAndActions(model_action_dim=32)], outputs=()), use_quantile_norm=False, action_sequence_keys=('action',), prompt_from_task=True, rlds_data_dir=None, action_space=None, filter_dict_path=None) (4127499:data_loader.py:288)
+23:08:30.591 [W]
+The dataset you requested (/llm_jzm/mt/data/gr1_nut_pouring_left_lerobot_train) is in 2.0 format.
+While current version of LeRobot is backward-compatible with it, the version of your dataset still uses global
+stats instead of per-episode stats. Update your dataset stats to the new format using this command:
+```
+python lerobot/common/datasets/v21/convert_dataset_v20_to_v21.py --repo-id=/llm_jzm/mt/data/gr1_nut_pouring_left_lerobot_train
+```
+
+If you encounter a problem, contact LeRobot maintainers on [Discord](https://discord.com/invite/s3KuuzsPFb)
+or open an [issue on GitHub](https://github.com/huggingface/lerobot/issues/new/choose).
+ (4127499:utils.py:303)
+Resolving data files: 100%|█| 950/950 [00:00<00:00,
+23:08:42.143 [I] local_batch_size: 128                                                            (4127499:data_loader.py:369)
+23:09:35.085 [I] Initialized data loader:
+[0].images['base_0_rgb']: (128, 224, 224, 3)@float32
+[0].images['left_wrist_0_rgb']: (128, 224, 224, 3)@float32
+[0].images['right_wrist_0_rgb']: (128, 224, 224, 3)@float32
+[0].image_masks['base_0_rgb']: (128,)@bool
+[0].image_masks['left_wrist_0_rgb']: (128,)@bool
+[0].image_masks['right_wrist_0_rgb']: (128,)@bool
+[0].state: (128, 32)@float32
+[0].tokenized_prompt: (128, 48)@int32
+[0].tokenized_prompt_mask: (128, 48)@bool
+[1]: (128, 10, 32)@float32 (4127499:train.py:235)
+23:09:43.686 [I] Sharding .params['PaliGemma']['img']['Transformer']['encoderblock']['MlpBlock_0']['Dense_0']['kernel'].value of shape (27, 1152, 4304) (510.68 MiB) along axis 2 (4127499:sharding.py:89)
+23:09:43.686 [I] Sharding .params['PaliGemma']['img']['Transformer']['encoderblock']['MlpBlock_0']['Dense_1']['kernel'].value of shape (27, 4304, 1152) (510.68 MiB) along axis 1 (4127499:sharding.py:89)
+23:09:43.686 [I] Sharding .params['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['key']['kernel'].value of shape (27, 1152, 16, 72) (136.69 MiB) along axis 1 (4127499:sharding.py:89)
+23:09:43.686 [I] Sharding .params['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['out']['kernel'].value of shape (27, 16, 72, 1152) (136.69 MiB) along axis 3 (4127499:sharding.py:89)
+23:09:43.686 [I] Sharding .params['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['query']['kernel'].value of shape (27, 1152, 16, 72) (136.69 MiB) along axis 1 (4127499:sharding.py:89)
+23:09:43.687 [I] Sharding .params['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['value']['kernel'].value of shape (27, 1152, 16, 72) (136.69 MiB) along axis 1 (4127499:sharding.py:89)
+23:09:43.687 [I] Sharding .params['PaliGemma']['img']['head']['kernel'].value of shape (1152, 2048) (9.00 MiB) along axis 1 (4127499:sharding.py:89)
+23:09:43.687 [I] Sharding .params['PaliGemma']['llm']['embedder']['input_embedding'].value of shape (257152, 2048) (2009.00 MiB) along axis 0 (4127499:sharding.py:89)
+23:09:43.687 [I] Sharding .params['PaliGemma']['llm']['layers']['attn']['attn_vec_einsum']['w'].value of shape (18, 8, 256, 2048) (288.00 MiB) along axis 3 (4127499:sharding.py:89)
+23:09:43.687 [I] Sharding .params['PaliGemma']['llm']['layers']['attn']['attn_vec_einsum_1']['w'].value of shape (18, 8, 256, 1024) (144.00 MiB) along axis 3 (4127499:sharding.py:89)
+23:09:43.687 [I] Sharding .params['PaliGemma']['llm']['layers']['attn']['kv_einsum']['w'].value of shape (18, 2, 1, 2048, 256) (72.00 MiB) along axis 3 (4127499:sharding.py:89)
+23:09:43.687 [I] Sharding .params['PaliGemma']['llm']['layers']['attn']['kv_einsum_1']['w'].value of shape (18, 2, 1, 1024, 256) (36.00 MiB) along axis 3 (4127499:sharding.py:89)
+23:09:43.687 [I] Sharding .params['PaliGemma']['llm']['layers']['attn']['q_einsum']['w'].value of shape (18, 8, 2048, 256) (288.00 MiB) along axis 2 (4127499:sharding.py:89)
+23:09:43.687 [I] Sharding .params['PaliGemma']['llm']['layers']['attn']['q_einsum_1']['w'].value of shape (18, 8, 1024, 256) (144.00 MiB) along axis 2 (4127499:sharding.py:89)
+23:09:43.688 [I] Sharding .params['PaliGemma']['llm']['layers']['mlp']['gating_einsum'].value of shape (18, 2, 2048, 16384) (4608.00 MiB) along axis 3 (4127499:sharding.py:89)
+23:09:43.688 [I] Sharding .params['PaliGemma']['llm']['layers']['mlp']['linear'].value of shape (18, 16384, 2048) (2304.00 MiB) along axis 1 (4127499:sharding.py:89)
+23:09:43.688 [I] Sharding .params['PaliGemma']['llm']['layers']['mlp_1']['gating_einsum'].value of shape (18, 2, 1024, 4096) (576.00 MiB) along axis 3 (4127499:sharding.py:89)
+23:09:43.688 [I] Sharding .params['PaliGemma']['llm']['layers']['mlp_1']['linear'].value of shape (18, 4096, 1024) (288.00 MiB) along axis 1 (4127499:sharding.py:89)
+23:09:43.688 [I] Sharding .params['action_time_mlp_in']['kernel'].value of shape (2048, 1024) (8.00 MiB) along axis 0 (4127499:sharding.py:89)
+23:09:43.688 [I] Sharding .params['action_time_mlp_out']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (4127499:sharding.py:89)
+23:09:43.688 [I] Sharding .opt_state[1][0].mu['PaliGemma']['img']['Transformer']['encoderblock']['MlpBlock_0']['Dense_0']['kernel'].value of shape (27, 1152, 4304) (510.68 MiB) along axis 2 (4127499:sharding.py:89)
+23:09:43.688 [I] Sharding .opt_state[1][0].mu['PaliGemma']['img']['Transformer']['encoderblock']['MlpBlock_0']['Dense_1']['kernel'].value of shape (27, 4304, 1152) (510.68 MiB) along axis 1 (4127499:sharding.py:89)
+23:09:43.689 [I] Sharding .opt_state[1][0].mu['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['key']['kernel'].value of shape (27, 1152, 16, 72) (136.69 MiB) along axis 1 (4127499:sharding.py:89)
+23:09:43.689 [I] Sharding .opt_state[1][0].mu['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['out']['kernel'].value of shape (27, 16, 72, 1152) (136.69 MiB) along axis 3 (4127499:sharding.py:89)
+23:09:43.689 [I] Sharding .opt_state[1][0].mu['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['query']['kernel'].value of shape (27, 1152, 16, 72) (136.69 MiB) along axis 1 (4127499:sharding.py:89)
+23:09:43.689 [I] Sharding .opt_state[1][0].mu['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['value']['kernel'].value of shape (27, 1152, 16, 72) (136.69 MiB) along axis 1 (4127499:sharding.py:89)
+23:09:43.689 [I] Sharding .opt_state[1][0].mu['PaliGemma']['img']['head']['kernel'].value of shape (1152, 2048) (9.00 MiB) along axis 1 (4127499:sharding.py:89)
+23:09:43.689 [I] Sharding .opt_state[1][0].mu['PaliGemma']['llm']['embedder']['input_embedding'].value of shape (257152, 2048) (2009.00 MiB) along axis 0 (4127499:sharding.py:89)
+23:09:43.689 [I] Sharding .opt_state[1][0].mu['PaliGemma']['llm']['layers']['attn']['attn_vec_einsum']['w'].value of shape (18, 8, 256, 2048) (288.00 MiB) along axis 3 (4127499:sharding.py:89)
+23:09:43.689 [I] Sharding .opt_state[1][0].mu['PaliGemma']['llm']['layers']['attn']['attn_vec_einsum_1']['w'].value of shape (18, 8, 256, 1024) (144.00 MiB) along axis 3 (4127499:sharding.py:89)
+23:09:43.690 [I] Sharding .opt_state[1][0].mu['PaliGemma']['llm']['layers']['attn']['kv_einsum']['w'].value of shape (18, 2, 1, 2048, 256) (72.00 MiB) along axis 3 (4127499:sharding.py:89)
+23:09:43.690 [I] Sharding .opt_state[1][0].mu['PaliGemma']['llm']['layers']['attn']['kv_einsum_1']['w'].value of shape (18, 2, 1, 1024, 256) (36.00 MiB) along axis 3 (4127499:sharding.py:89)
+23:09:43.690 [I] Sharding .opt_state[1][0].mu['PaliGemma']['llm']['layers']['attn']['q_einsum']['w'].value of shape (18, 8, 2048, 256) (288.00 MiB) along axis 2 (4127499:sharding.py:89)
+23:09:43.690 [I] Sharding .opt_state[1][0].mu['PaliGemma']['llm']['layers']['attn']['q_einsum_1']['w'].value of shape (18, 8, 1024, 256) (144.00 MiB) along axis 2 (4127499:sharding.py:89)
+23:09:43.690 [I] Sharding .opt_state[1][0].mu['PaliGemma']['llm']['layers']['mlp']['gating_einsum'].value of shape (18, 2, 2048, 16384) (4608.00 MiB) along axis 3 (4127499:sharding.py:89)
+23:09:43.690 [I] Sharding .opt_state[1][0].mu['PaliGemma']['llm']['layers']['mlp']['linear'].value of shape (18, 16384, 2048) (2304.00 MiB) along axis 1 (4127499:sharding.py:89)
+23:09:43.690 [I] Sharding .opt_state[1][0].mu['PaliGemma']['llm']['layers']['mlp_1']['gating_einsum'].value of shape (18, 2, 1024, 4096) (576.00 MiB) along axis 3 (4127499:sharding.py:89)
+23:09:43.690 [I] Sharding .opt_state[1][0].mu['PaliGemma']['llm']['layers']['mlp_1']['linear'].value of shape (18, 4096, 1024) (288.00 MiB) along axis 1 (4127499:sharding.py:89)
+23:09:43.691 [I] Sharding .opt_state[1][0].mu['action_time_mlp_in']['kernel'].value of shape (2048, 1024) (8.00 MiB) along axis 0 (4127499:sharding.py:89)
+23:09:43.691 [I] Sharding .opt_state[1][0].mu['action_time_mlp_out']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (4127499:sharding.py:89)
+23:09:43.691 [I] Sharding .opt_state[1][0].nu['PaliGemma']['img']['Transformer']['encoderblock']['MlpBlock_0']['Dense_0']['kernel'].value of shape (27, 1152, 4304) (510.68 MiB) along axis 2 (4127499:sharding.py:89)
+23:09:43.691 [I] Sharding .opt_state[1][0].nu['PaliGemma']['img']['Transformer']['encoderblock']['MlpBlock_0']['Dense_1']['kernel'].value of shape (27, 4304, 1152) (510.68 MiB) along axis 1 (4127499:sharding.py:89)
+23:09:43.691 [I] Sharding .opt_state[1][0].nu['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['key']['kernel'].value of shape (27, 1152, 16, 72) (136.69 MiB) along axis 1 (4127499:sharding.py:89)
+23:09:43.691 [I] Sharding .opt_state[1][0].nu['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['out']['kernel'].value of shape (27, 16, 72, 1152) (136.69 MiB) along axis 3 (4127499:sharding.py:89)
+23:09:43.691 [I] Sharding .opt_state[1][0].nu['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['query']['kernel'].value of shape (27, 1152, 16, 72) (136.69 MiB) along axis 1 (4127499:sharding.py:89)
+23:09:43.692 [I] Sharding .opt_state[1][0].nu['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['value']['kernel'].value of shape (27, 1152, 16, 72) (136.69 MiB) along axis 1 (4127499:sharding.py:89)
+23:09:43.692 [I] Sharding .opt_state[1][0].nu['PaliGemma']['img']['head']['kernel'].value of shape (1152, 2048) (9.00 MiB) along axis 1 (4127499:sharding.py:89)
+23:09:43.692 [I] Sharding .opt_state[1][0].nu['PaliGemma']['llm']['embedder']['input_embedding'].value of shape (257152, 2048) (2009.00 MiB) along axis 0 (4127499:sharding.py:89)
+23:09:43.692 [I] Sharding .opt_state[1][0].nu['PaliGemma']['llm']['layers']['attn']['attn_vec_einsum']['w'].value of shape (18, 8, 256, 2048) (288.00 MiB) along axis 3 (4127499:sharding.py:89)
+23:09:43.692 [I] Sharding .opt_state[1][0].nu['PaliGemma']['llm']['layers']['attn']['attn_vec_einsum_1']['w'].value of shape (18, 8, 256, 1024) (144.00 MiB) along axis 3 (4127499:sharding.py:89)
+23:09:43.692 [I] Sharding .opt_state[1][0].nu['PaliGemma']['llm']['layers']['attn']['kv_einsum']['w'].value of shape (18, 2, 1, 2048, 256) (72.00 MiB) along axis 3 (4127499:sharding.py:89)
+23:09:43.692 [I] Sharding .opt_state[1][0].nu['PaliGemma']['llm']['layers']['attn']['kv_einsum_1']['w'].value of shape (18, 2, 1, 1024, 256) (36.00 MiB) along axis 3 (4127499:sharding.py:89)
+23:09:43.692 [I] Sharding .opt_state[1][0].nu['PaliGemma']['llm']['layers']['attn']['q_einsum']['w'].value of shape (18, 8, 2048, 256) (288.00 MiB) along axis 2 (4127499:sharding.py:89)
+23:09:43.692 [I] Sharding .opt_state[1][0].nu['PaliGemma']['llm']['layers']['attn']['q_einsum_1']['w'].value of shape (18, 8, 1024, 256) (144.00 MiB) along axis 2 (4127499:sharding.py:89)
+23:09:43.692 [I] Sharding .opt_state[1][0].nu['PaliGemma']['llm']['layers']['mlp']['gating_einsum'].value of shape (18, 2, 2048, 16384) (4608.00 MiB) along axis 3 (4127499:sharding.py:89)
+23:09:43.693 [I] Sharding .opt_state[1][0].nu['PaliGemma']['llm']['layers']['mlp']['linear'].value of shape (18, 16384, 2048) (2304.00 MiB) along axis 1 (4127499:sharding.py:89)
+23:09:43.693 [I] Sharding .opt_state[1][0].nu['PaliGemma']['llm']['layers']['mlp_1']['gating_einsum'].value of shape (18, 2, 1024, 4096) (576.00 MiB) along axis 3 (4127499:sharding.py:89)
+23:09:43.693 [I] Sharding .opt_state[1][0].nu['PaliGemma']['llm']['layers']['mlp_1']['linear'].value of shape (18, 4096, 1024) (288.00 MiB) along axis 1 (4127499:sharding.py:89)
+23:09:43.693 [I] Sharding .opt_state[1][0].nu['action_time_mlp_in']['kernel'].value of shape (2048, 1024) (8.00 MiB) along axis 0 (4127499:sharding.py:89)
+23:09:43.693 [I] Sharding .opt_state[1][0].nu['action_time_mlp_out']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (4127499:sharding.py:89)
+23:09:43.693 [I] Sharding .ema_params['PaliGemma']['img']['Transformer']['encoderblock']['MlpBlock_0']['Dense_0']['kernel'].value of shape (27, 1152, 4304) (510.68 MiB) along axis 2 (4127499:sharding.py:89)
+23:09:43.693 [I] Sharding .ema_params['PaliGemma']['img']['Transformer']['encoderblock']['MlpBlock_0']['Dense_1']['kernel'].value of shape (27, 4304, 1152) (510.68 MiB) along axis 1 (4127499:sharding.py:89)
+23:09:43.693 [I] Sharding .ema_params['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['key']['kernel'].value of shape (27, 1152, 16, 72) (136.69 MiB) along axis 1 (4127499:sharding.py:89)
+23:09:43.694 [I] Sharding .ema_params['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['out']['kernel'].value of shape (27, 16, 72, 1152) (136.69 MiB) along axis 3 (4127499:sharding.py:89)
+23:09:43.694 [I] Sharding .ema_params['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['query']['kernel'].value of shape (27, 1152, 16, 72) (136.69 MiB) along axis 1 (4127499:sharding.py:89)
+23:09:43.694 [I] Sharding .ema_params['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['value']['kernel'].value of shape (27, 1152, 16, 72) (136.69 MiB) along axis 1 (4127499:sharding.py:89)
+23:09:43.694 [I] Sharding .ema_params['PaliGemma']['img']['head']['kernel'].value of shape (1152, 2048) (9.00 MiB) along axis 1 (4127499:sharding.py:89)
+23:09:43.694 [I] Sharding .ema_params['PaliGemma']['llm']['embedder']['input_embedding'].value of shape (257152, 2048) (2009.00 MiB) along axis 0 (4127499:sharding.py:89)
+23:09:43.694 [I] Sharding .ema_params['PaliGemma']['llm']['layers']['attn']['attn_vec_einsum']['w'].value of shape (18, 8, 256, 2048) (288.00 MiB) along axis 3 (4127499:sharding.py:89)
+23:09:43.694 [I] Sharding .ema_params['PaliGemma']['llm']['layers']['attn']['attn_vec_einsum_1']['w'].value of shape (18, 8, 256, 1024) (144.00 MiB) along axis 3 (4127499:sharding.py:89)
+23:09:43.694 [I] Sharding .ema_params['PaliGemma']['llm']['layers']['attn']['kv_einsum']['w'].value of shape (18, 2, 1, 2048, 256) (72.00 MiB) along axis 3 (4127499:sharding.py:89)
+23:09:43.694 [I] Sharding .ema_params['PaliGemma']['llm']['layers']['attn']['kv_einsum_1']['w'].value of shape (18, 2, 1, 1024, 256) (36.00 MiB) along axis 3 (4127499:sharding.py:89)
+23:09:43.695 [I] Sharding .ema_params['PaliGemma']['llm']['layers']['attn']['q_einsum']['w'].value of shape (18, 8, 2048, 256) (288.00 MiB) along axis 2 (4127499:sharding.py:89)
+23:09:43.695 [I] Sharding .ema_params['PaliGemma']['llm']['layers']['attn']['q_einsum_1']['w'].value of shape (18, 8, 1024, 256) (144.00 MiB) along axis 2 (4127499:sharding.py:89)
+23:09:43.697 [I] Sharding .ema_params['PaliGemma']['llm']['layers']['mlp']['gating_einsum'].value of shape (18, 2, 2048, 16384) (4608.00 MiB) along axis 3 (4127499:sharding.py:89)
+23:09:43.697 [I] Sharding .ema_params['PaliGemma']['llm']['layers']['mlp']['linear'].value of shape (18, 16384, 2048) (2304.00 MiB) along axis 1 (4127499:sharding.py:89)
+23:09:43.698 [I] Sharding .ema_params['PaliGemma']['llm']['layers']['mlp_1']['gating_einsum'].value of shape (18, 2, 1024, 4096) (576.00 MiB) along axis 3 (4127499:sharding.py:89)
+23:09:43.698 [I] Sharding .ema_params['PaliGemma']['llm']['layers']['mlp_1']['linear'].value of shape (18, 4096, 1024) (288.00 MiB) along axis 1 (4127499:sharding.py:89)
+23:09:43.698 [I] Sharding .ema_params['action_time_mlp_in']['kernel'].value of shape (2048, 1024) (8.00 MiB) along axis 0 (4127499:sharding.py:89)
+23:09:43.698 [I] Sharding .ema_params['action_time_mlp_out']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (4127499:sharding.py:89)
+23:09:43.699 [I] Created BasePyTreeCheckpointHandler: use_ocdbt=True, use_zarr3=False, pytree_metadata_options=PyTreeMetadataOptions(support_rich_types=False), array_metadata_store=<orbax.checkpoint._src.metadata.array_metadata_store.Store object at 0x7f4b8a1475d0> (4127499:base_pytree_checkpoint_handler.py:334)
+23:09:43.723 [I] Restoring checkpoint from /llm_jzm/mt/models/openpi-assets/checkpoints/pi0_base/params. (4127499:checkpointer.py:298)
+Traceback (most recent call last):
+  File "/llm_jzm/mt/openpi/scripts/train.py", line 288, in <module>
+    main(_config.cli())
+  File "/llm_jzm/mt/openpi/scripts/train.py", line 244, in main
+    train_state, train_state_sharding = init_train_state(config, init_rng, mesh, resume=resuming)
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/jaxtyping/_decorator.py", line 559, in wrapped_fn
+    return wrapped_fn_impl(args, kwargs, bound, memos)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/jaxtyping/_decorator.py", line 483, in wrapped_fn_impl
+    out = fn(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/openpi/scripts/train.py", line 122, in init_train_state
+    partial_params = _load_weights_and_validate(config.weight_loader, train_state_shape.params.to_pure_dict())
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/openpi/scripts/train.py", line 75, in _load_weights_and_validate
+    loaded_params = loader.load(params_shape)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/openpi/src/openpi/training/weight_loaders.py", line 52, in load
+    loaded_params = _model.restore_params(download.maybe_download(self.params_path), restore_type=np.ndarray)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/openpi/src/openpi/models/model.py", line 317, in restore_params
+    params = ckptr.restore(
+             ^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/checkpointers/checkpointer.py", line 300, in restore
+    restored = self._restore(directory, args=ckpt_args)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/checkpointers/checkpointer.py", line 319, in _restore
+    return self._handler.restore(directory, args=args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/handlers/pytree_checkpoint_handler.py", line 796, in restore
+    return self._handler_impl.restore(directory, args=args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/handlers/base_pytree_checkpoint_handler.py", line 760, in restore
+    tree_memory_size, restored_item = asyncio_utils.run_sync(
+                                      ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/asyncio_utils.py", line 50, in run_sync
+    return asyncio.run(coro)
+           ^^^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/conda_envs/pi0/lib/python3.11/asyncio/runners.py", line 190, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/conda_envs/pi0/lib/python3.11/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/conda_envs/pi0/lib/python3.11/asyncio/base_events.py", line 654, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/handlers/base_pytree_checkpoint_handler.py", line 584, in _maybe_deserialize
+    deserialized_batches += await asyncio.gather(*deserialized_batches_ops)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/serialization/type_handlers.py", line 690, in deserialize
+    ret = await asyncio.gather(*read_ops)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/conda_envs/pi0/lib/python3.11/asyncio/tasks.py", line 694, in _wrap_awaitable
+    return (yield from awaitable.__await__())
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: OUT_OF_RANGE: Error reading "params.PaliGemma.img.Transformer.encoderblock.MlpBlock_0.Dense_0.kernel/0.0.0" in OCDBT database at local file "/llm_jzm/mt/models/openpi-assets/checkpoints/pi0_base/params/": Requested byte range [496770289, 993819503) is not valid for value of size 42841675 [source locations='tensorstore/kvstore/batch_util.h:340\ntensorstore/internal/cache/kvs_backed_cache.h:220']

@@ -1,0 +1,552 @@
+18:27:20.246 [I] Loaded norm stats from /llm_jzm/mt/openpi/assets/pi05_gr1_nut_pouring_right/gr1_nut_pouring_right (1111929:config.py:197)
+18:27:20.247 [I] data_config: DataConfig(repo_id='/llm_jzm/mt/data/gr1_nut_pouring_right_lerobot_train', asset_id='gr1_nut_pouring_right', norm_stats={'state': NormStats(mean=array([-0.61670256, -0.39404261,  0.48834318, -1.15407217,  0.72106135,
+        0.36288098, -0.15422344, -0.58860976, -0.66753203, -0.64152032,
+       -0.5388068 , -1.48077285,  0.93810958]), std=array([0.28763378, 0.13047838, 0.16615106, 0.33382711, 0.17983787,
+       0.17793053, 0.06193956, 0.54433525, 0.62949634, 0.59821552,
+       0.48175678, 0.23430276, 0.22559333]), q01=array([-0.97307199, -0.59337336,  0.0898526 , -1.69839801,  0.16608753,
+       -0.06846835, -0.28194352, -1.27069594, -1.44056231, -1.38802606,
+       -1.18374985, -1.733776  ,  0.62947499]), q99=array([ 1.25604190e-01, -5.89571409e-02,  7.29747817e-01, -4.77633612e-01,
+        9.24744191e-01,  6.87065363e-01, -1.23375601e-02,  2.50913739e-04,
+        6.95079889e-05,  1.25111875e-04,  3.51940858e-04, -1.03868859e+00,
+        1.19210965e+00])), 'actions': NormStats(mean=array([-0.65688527, -0.41076571,  0.50061852, -1.10897362,  0.74294585,
+        0.37867334, -0.1578903 , -0.76410842, -0.75577879, -0.73131227,
+       -0.64854228, -1.49499357,  0.9623794 ]), std=array([0.25520381, 0.11498058, 0.15036388, 0.33420756, 0.1530236 ,
+       0.15885034, 0.06229847, 0.72127104, 0.71685439, 0.68267667,
+       0.57891792, 0.22788981, 0.24267873]), q01=array([-0.99026348, -0.59322671,  0.09854857, -1.69253781,  0.18284331,
+       -0.05801773, -0.2845554 , -1.57099736, -1.57099771, -1.57097352,
+       -1.53034215, -1.74099934,  0.62715772]), q99=array([ 1.05010745e-01, -7.19515176e-02,  7.29818593e-01, -4.40482180e-01,
+        9.25087390e-01,  6.87137321e-01, -1.32992105e-02,  6.85600576e-04,
+        6.85600504e-04,  6.85605344e-04,  6.86970172e-04, -1.09424135e+00,
+        1.22087841e+00]))}, repack_transforms=Group(inputs=[RepackTransform(structure={'observation/image': 'observation.images.ego_view', 'observation/state': 'observation.state', 'actions': 'action', 'prompt': 'prompt'})], outputs=()), data_transforms=Group(inputs=[Gr1Inputs(model_type=<ModelType.PI05: 'pi05'>)], outputs=[Gr1Outputs(action_dim=13)]), model_transforms=Group(inputs=[InjectDefaultPrompt(prompt=None), ResizeImages(height=224, width=224), TokenizePrompt(tokenizer=<openpi.models.tokenizer.PaligemmaTokenizer object at 0x7ff7bf20b090>, discrete_state_input=False), PadStatesAndActions(model_action_dim=32)], outputs=()), use_quantile_norm=True, action_sequence_keys=('action',), prompt_from_task=True, rlds_data_dir=None, action_space=None, filter_dict_path=None) (1111929:data_loader.py:288)
+18:27:20.248 [W]
+The dataset you requested (/llm_jzm/mt/data/gr1_nut_pouring_right_lerobot_train) is in 2.0 format.
+While current version of LeRobot is backward-compatible with it, the version of your dataset still uses global
+stats instead of per-episode stats. Update your dataset stats to the new format using this command:
+```
+python lerobot/common/datasets/v21/convert_dataset_v20_to_v21.py --repo-id=/llm_jzm/mt/data/gr1_nut_pouring_right_lerobot_train
+```
+
+If you encounter a problem, contact LeRobot maintainers on [Discord](https://discord.com/invite/s3KuuzsPFb)
+or open an [issue on GitHub](https://github.com/huggingface/lerobot/issues/new/choose).
+ (1111929:utils.py:303)
+Resolving data files: 100%|█████████████████████████████████████████████████████████████████████████████████████████████| 950/950 [00:00<00:00, 175200.67it/s]
+18:27:23.111 [I] local_batch_size: 128                                                            (1111929:data_loader.py:369)
+18:28:19.416 [I] Initialized data loader:
+[0].images['base_0_rgb']: (128, 224, 224, 3)@float32
+[0].images['left_wrist_0_rgb']: (128, 224, 224, 3)@float32
+[0].images['right_wrist_0_rgb']: (128, 224, 224, 3)@float32
+[0].image_masks['base_0_rgb']: (128,)@bool
+[0].image_masks['left_wrist_0_rgb']: (128,)@bool
+[0].image_masks['right_wrist_0_rgb']: (128,)@bool
+[0].state: (128, 32)@float32
+[0].tokenized_prompt: (128, 200)@int32
+[0].tokenized_prompt_mask: (128, 200)@bool
+[1]: (128, 10, 32)@float32 (1111929:train.py:227)
+18:28:26.891 [I] Sharding .params['PaliGemma']['img']['Transformer']['encoderblock']['MlpBlock_0']['Dense_0']['kernel'].value of shape (27, 1152, 4304) (510.68 MiB) along axis 2 (1111929:sharding.py:89)
+18:28:26.892 [I] Sharding .params['PaliGemma']['img']['Transformer']['encoderblock']['MlpBlock_0']['Dense_1']['kernel'].value of shape (27, 4304, 1152) (510.68 MiB) along axis 1 (1111929:sharding.py:89)
+18:28:26.892 [I] Sharding .params['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['key']['kernel'].value of shape (27, 1152, 16, 72) (136.69 MiB) along axis 1 (1111929:sharding.py:89)
+18:28:26.892 [I] Sharding .params['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['out']['kernel'].value of shape (27, 16, 72, 1152) (136.69 MiB) along axis 3 (1111929:sharding.py:89)
+18:28:26.892 [I] Sharding .params['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['query']['kernel'].value of shape (27, 1152, 16, 72) (136.69 MiB) along axis 1 (1111929:sharding.py:89)
+18:28:26.892 [I] Sharding .params['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['value']['kernel'].value of shape (27, 1152, 16, 72) (136.69 MiB) along axis 1 (1111929:sharding.py:89)
+18:28:26.893 [I] Sharding .params['PaliGemma']['img']['head']['kernel'].value of shape (1152, 2048) (9.00 MiB) along axis 1 (1111929:sharding.py:89)
+18:28:26.893 [I] Sharding .params['PaliGemma']['llm']['embedder']['input_embedding'].value of shape (257152, 2048) (2009.00 MiB) along axis 0 (1111929:sharding.py:89)
+18:28:26.893 [I] Sharding .params['PaliGemma']['llm']['final_norm_1']['Dense_0']['kernel'].value of shape (1024, 3072) (12.00 MiB) along axis 1 (1111929:sharding.py:89)
+18:28:26.893 [I] Sharding .params['PaliGemma']['llm']['layers']['attn']['attn_vec_einsum']['w'].value of shape (18, 8, 256, 2048) (288.00 MiB) along axis 3 (1111929:sharding.py:89)
+18:28:26.893 [I] Sharding .params['PaliGemma']['llm']['layers']['attn']['attn_vec_einsum_1']['w'].value of shape (18, 8, 256, 1024) (144.00 MiB) along axis 3 (1111929:sharding.py:89)
+18:28:26.893 [I] Sharding .params['PaliGemma']['llm']['layers']['attn']['kv_einsum']['w'].value of shape (18, 2, 1, 2048, 256) (72.00 MiB) along axis 3 (1111929:sharding.py:89)
+18:28:26.893 [I] Sharding .params['PaliGemma']['llm']['layers']['attn']['kv_einsum_1']['w'].value of shape (18, 2, 1, 1024, 256) (36.00 MiB) along axis 3 (1111929:sharding.py:89)
+18:28:26.893 [I] Sharding .params['PaliGemma']['llm']['layers']['attn']['q_einsum']['w'].value of shape (18, 8, 2048, 256) (288.00 MiB) along axis 2 (1111929:sharding.py:89)
+18:28:26.893 [I] Sharding .params['PaliGemma']['llm']['layers']['attn']['q_einsum_1']['w'].value of shape (18, 8, 1024, 256) (144.00 MiB) along axis 2 (1111929:sharding.py:89)
+18:28:26.893 [I] Sharding .params['PaliGemma']['llm']['layers']['mlp']['gating_einsum'].value of shape (18, 2, 2048, 16384) (4608.00 MiB) along axis 3 (1111929:sharding.py:89)
+18:28:26.894 [I] Sharding .params['PaliGemma']['llm']['layers']['mlp']['linear'].value of shape (18, 16384, 2048) (2304.00 MiB) along axis 1 (1111929:sharding.py:89)
+18:28:26.894 [I] Sharding .params['PaliGemma']['llm']['layers']['mlp_1']['gating_einsum'].value of shape (18, 2, 1024, 4096) (576.00 MiB) along axis 3 (1111929:sharding.py:89)
+18:28:26.894 [I] Sharding .params['PaliGemma']['llm']['layers']['mlp_1']['linear'].value of shape (18, 4096, 1024) (288.00 MiB) along axis 1 (1111929:sharding.py:89)
+18:28:26.894 [I] Sharding .params['PaliGemma']['llm']['layers']['pre_attention_norm_1']['Dense_0']['kernel'].value of shape (18, 1024, 3072) (216.00 MiB) along axis 2 (1111929:sharding.py:89)
+18:28:26.894 [I] Sharding .params['PaliGemma']['llm']['layers']['pre_ffw_norm_1']['Dense_0']['kernel'].value of shape (18, 1024, 3072) (216.00 MiB) along axis 2 (1111929:sharding.py:89)
+18:28:26.894 [I] Sharding .params['time_mlp_in']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (1111929:sharding.py:89)
+18:28:26.894 [I] Sharding .params['time_mlp_out']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (1111929:sharding.py:89)
+18:28:26.894 [I] Sharding .opt_state[1][0].mu['PaliGemma']['img']['Transformer']['encoderblock']['MlpBlock_0']['Dense_0']['kernel'].value of shape (27, 1152, 4304) (510.68 MiB) along axis 2 (1111929:sharding.py:89)
+18:28:26.895 [I] Sharding .opt_state[1][0].mu['PaliGemma']['img']['Transformer']['encoderblock']['MlpBlock_0']['Dense_1']['kernel'].value of shape (27, 4304, 1152) (510.68 MiB) along axis 1 (1111929:sharding.py:89)
+18:28:26.895 [I] Sharding .opt_state[1][0].mu['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['key']['kernel'].value of shape (27, 1152, 16, 72) (136.69 MiB) along axis 1 (1111929:sharding.py:89)
+18:28:26.895 [I] Sharding .opt_state[1][0].mu['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['out']['kernel'].value of shape (27, 16, 72, 1152) (136.69 MiB) along axis 3 (1111929:sharding.py:89)
+18:28:26.895 [I] Sharding .opt_state[1][0].mu['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['query']['kernel'].value of shape (27, 1152, 16, 72) (136.69 MiB) along axis 1 (1111929:sharding.py:89)
+18:28:26.895 [I] Sharding .opt_state[1][0].mu['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['value']['kernel'].value of shape (27, 1152, 16, 72) (136.69 MiB) along axis 1 (1111929:sharding.py:89)
+18:28:26.895 [I] Sharding .opt_state[1][0].mu['PaliGemma']['img']['head']['kernel'].value of shape (1152, 2048) (9.00 MiB) along axis 1 (1111929:sharding.py:89)
+18:28:26.895 [I] Sharding .opt_state[1][0].mu['PaliGemma']['llm']['embedder']['input_embedding'].value of shape (257152, 2048) (2009.00 MiB) along axis 0 (1111929:sharding.py:89)
+18:28:26.895 [I] Sharding .opt_state[1][0].mu['PaliGemma']['llm']['final_norm_1']['Dense_0']['kernel'].value of shape (1024, 3072) (12.00 MiB) along axis 1 (1111929:sharding.py:89)
+18:28:26.896 [I] Sharding .opt_state[1][0].mu['PaliGemma']['llm']['layers']['attn']['attn_vec_einsum']['w'].value of shape (18, 8, 256, 2048) (288.00 MiB) along axis 3 (1111929:sharding.py:89)
+18:28:26.896 [I] Sharding .opt_state[1][0].mu['PaliGemma']['llm']['layers']['attn']['attn_vec_einsum_1']['w'].value of shape (18, 8, 256, 1024) (144.00 MiB) along axis 3 (1111929:sharding.py:89)
+18:28:26.896 [I] Sharding .opt_state[1][0].mu['PaliGemma']['llm']['layers']['attn']['kv_einsum']['w'].value of shape (18, 2, 1, 2048, 256) (72.00 MiB) along axis 3 (1111929:sharding.py:89)
+18:28:26.896 [I] Sharding .opt_state[1][0].mu['PaliGemma']['llm']['layers']['attn']['kv_einsum_1']['w'].value of shape (18, 2, 1, 1024, 256) (36.00 MiB) along axis 3 (1111929:sharding.py:89)
+18:28:26.896 [I] Sharding .opt_state[1][0].mu['PaliGemma']['llm']['layers']['attn']['q_einsum']['w'].value of shape (18, 8, 2048, 256) (288.00 MiB) along axis 2 (1111929:sharding.py:89)
+18:28:26.896 [I] Sharding .opt_state[1][0].mu['PaliGemma']['llm']['layers']['attn']['q_einsum_1']['w'].value of shape (18, 8, 1024, 256) (144.00 MiB) along axis 2 (1111929:sharding.py:89)
+18:28:26.896 [I] Sharding .opt_state[1][0].mu['PaliGemma']['llm']['layers']['mlp']['gating_einsum'].value of shape (18, 2, 2048, 16384) (4608.00 MiB) along axis 3 (1111929:sharding.py:89)
+18:28:26.896 [I] Sharding .opt_state[1][0].mu['PaliGemma']['llm']['layers']['mlp']['linear'].value of shape (18, 16384, 2048) (2304.00 MiB) along axis 1 (1111929:sharding.py:89)
+18:28:26.896 [I] Sharding .opt_state[1][0].mu['PaliGemma']['llm']['layers']['mlp_1']['gating_einsum'].value of shape (18, 2, 1024, 4096) (576.00 MiB) along axis 3 (1111929:sharding.py:89)
+18:28:26.896 [I] Sharding .opt_state[1][0].mu['PaliGemma']['llm']['layers']['mlp_1']['linear'].value of shape (18, 4096, 1024) (288.00 MiB) along axis 1 (1111929:sharding.py:89)
+18:28:26.896 [I] Sharding .opt_state[1][0].mu['PaliGemma']['llm']['layers']['pre_attention_norm_1']['Dense_0']['kernel'].value of shape (18, 1024, 3072) (216.00 MiB) along axis 2 (1111929:sharding.py:89)
+18:28:26.897 [I] Sharding .opt_state[1][0].mu['PaliGemma']['llm']['layers']['pre_ffw_norm_1']['Dense_0']['kernel'].value of shape (18, 1024, 3072) (216.00 MiB) along axis 2 (1111929:sharding.py:89)
+18:28:26.897 [I] Sharding .opt_state[1][0].mu['time_mlp_in']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (1111929:sharding.py:89)
+18:28:26.897 [I] Sharding .opt_state[1][0].mu['time_mlp_out']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (1111929:sharding.py:89)
+18:28:26.897 [I] Sharding .opt_state[1][0].nu['PaliGemma']['img']['Transformer']['encoderblock']['MlpBlock_0']['Dense_0']['kernel'].value of shape (27, 1152, 4304) (510.68 MiB) along axis 2 (1111929:sharding.py:89)
+18:28:26.897 [I] Sharding .opt_state[1][0].nu['PaliGemma']['img']['Transformer']['encoderblock']['MlpBlock_0']['Dense_1']['kernel'].value of shape (27, 4304, 1152) (510.68 MiB) along axis 1 (1111929:sharding.py:89)
+18:28:26.897 [I] Sharding .opt_state[1][0].nu['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['key']['kernel'].value of shape (27, 1152, 16, 72) (136.69 MiB) along axis 1 (1111929:sharding.py:89)
+18:28:26.897 [I] Sharding .opt_state[1][0].nu['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['out']['kernel'].value of shape (27, 16, 72, 1152) (136.69 MiB) along axis 3 (1111929:sharding.py:89)
+18:28:26.897 [I] Sharding .opt_state[1][0].nu['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['query']['kernel'].value of shape (27, 1152, 16, 72) (136.69 MiB) along axis 1 (1111929:sharding.py:89)
+18:28:26.897 [I] Sharding .opt_state[1][0].nu['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['value']['kernel'].value of shape (27, 1152, 16, 72) (136.69 MiB) along axis 1 (1111929:sharding.py:89)
+18:28:26.898 [I] Sharding .opt_state[1][0].nu['PaliGemma']['img']['head']['kernel'].value of shape (1152, 2048) (9.00 MiB) along axis 1 (1111929:sharding.py:89)
+18:28:26.898 [I] Sharding .opt_state[1][0].nu['PaliGemma']['llm']['embedder']['input_embedding'].value of shape (257152, 2048) (2009.00 MiB) along axis 0 (1111929:sharding.py:89)
+18:28:26.898 [I] Sharding .opt_state[1][0].nu['PaliGemma']['llm']['final_norm_1']['Dense_0']['kernel'].value of shape (1024, 3072) (12.00 MiB) along axis 1 (1111929:sharding.py:89)
+18:28:26.898 [I] Sharding .opt_state[1][0].nu['PaliGemma']['llm']['layers']['attn']['attn_vec_einsum']['w'].value of shape (18, 8, 256, 2048) (288.00 MiB) along axis 3 (1111929:sharding.py:89)
+18:28:26.898 [I] Sharding .opt_state[1][0].nu['PaliGemma']['llm']['layers']['attn']['attn_vec_einsum_1']['w'].value of shape (18, 8, 256, 1024) (144.00 MiB) along axis 3 (1111929:sharding.py:89)
+18:28:26.898 [I] Sharding .opt_state[1][0].nu['PaliGemma']['llm']['layers']['attn']['kv_einsum']['w'].value of shape (18, 2, 1, 2048, 256) (72.00 MiB) along axis 3 (1111929:sharding.py:89)
+18:28:26.898 [I] Sharding .opt_state[1][0].nu['PaliGemma']['llm']['layers']['attn']['kv_einsum_1']['w'].value of shape (18, 2, 1, 1024, 256) (36.00 MiB) along axis 3 (1111929:sharding.py:89)
+18:28:26.898 [I] Sharding .opt_state[1][0].nu['PaliGemma']['llm']['layers']['attn']['q_einsum']['w'].value of shape (18, 8, 2048, 256) (288.00 MiB) along axis 2 (1111929:sharding.py:89)
+18:28:26.898 [I] Sharding .opt_state[1][0].nu['PaliGemma']['llm']['layers']['attn']['q_einsum_1']['w'].value of shape (18, 8, 1024, 256) (144.00 MiB) along axis 2 (1111929:sharding.py:89)
+18:28:26.898 [I] Sharding .opt_state[1][0].nu['PaliGemma']['llm']['layers']['mlp']['gating_einsum'].value of shape (18, 2, 2048, 16384) (4608.00 MiB) along axis 3 (1111929:sharding.py:89)
+18:28:26.899 [I] Sharding .opt_state[1][0].nu['PaliGemma']['llm']['layers']['mlp']['linear'].value of shape (18, 16384, 2048) (2304.00 MiB) along axis 1 (1111929:sharding.py:89)
+18:28:26.899 [I] Sharding .opt_state[1][0].nu['PaliGemma']['llm']['layers']['mlp_1']['gating_einsum'].value of shape (18, 2, 1024, 4096) (576.00 MiB) along axis 3 (1111929:sharding.py:89)
+18:28:26.899 [I] Sharding .opt_state[1][0].nu['PaliGemma']['llm']['layers']['mlp_1']['linear'].value of shape (18, 4096, 1024) (288.00 MiB) along axis 1 (1111929:sharding.py:89)
+18:28:26.899 [I] Sharding .opt_state[1][0].nu['PaliGemma']['llm']['layers']['pre_attention_norm_1']['Dense_0']['kernel'].value of shape (18, 1024, 3072) (216.00 MiB) along axis 2 (1111929:sharding.py:89)
+18:28:26.899 [I] Sharding .opt_state[1][0].nu['PaliGemma']['llm']['layers']['pre_ffw_norm_1']['Dense_0']['kernel'].value of shape (18, 1024, 3072) (216.00 MiB) along axis 2 (1111929:sharding.py:89)
+18:28:26.899 [I] Sharding .opt_state[1][0].nu['time_mlp_in']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (1111929:sharding.py:89)
+18:28:26.899 [I] Sharding .opt_state[1][0].nu['time_mlp_out']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (1111929:sharding.py:89)
+18:28:26.899 [I] Sharding .ema_params['PaliGemma']['img']['Transformer']['encoderblock']['MlpBlock_0']['Dense_0']['kernel'].value of shape (27, 1152, 4304) (510.68 MiB) along axis 2 (1111929:sharding.py:89)
+18:28:26.899 [I] Sharding .ema_params['PaliGemma']['img']['Transformer']['encoderblock']['MlpBlock_0']['Dense_1']['kernel'].value of shape (27, 4304, 1152) (510.68 MiB) along axis 1 (1111929:sharding.py:89)
+18:28:26.900 [I] Sharding .ema_params['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['key']['kernel'].value of shape (27, 1152, 16, 72) (136.69 MiB) along axis 1 (1111929:sharding.py:89)
+18:28:26.900 [I] Sharding .ema_params['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['out']['kernel'].value of shape (27, 16, 72, 1152) (136.69 MiB) along axis 3 (1111929:sharding.py:89)
+18:28:26.900 [I] Sharding .ema_params['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['query']['kernel'].value of shape (27, 1152, 16, 72) (136.69 MiB) along axis 1 (1111929:sharding.py:89)
+18:28:26.900 [I] Sharding .ema_params['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['value']['kernel'].value of shape (27, 1152, 16, 72) (136.69 MiB) along axis 1 (1111929:sharding.py:89)
+18:28:26.900 [I] Sharding .ema_params['PaliGemma']['img']['head']['kernel'].value of shape (1152, 2048) (9.00 MiB) along axis 1 (1111929:sharding.py:89)
+18:28:26.900 [I] Sharding .ema_params['PaliGemma']['llm']['embedder']['input_embedding'].value of shape (257152, 2048) (2009.00 MiB) along axis 0 (1111929:sharding.py:89)
+18:28:26.900 [I] Sharding .ema_params['PaliGemma']['llm']['final_norm_1']['Dense_0']['kernel'].value of shape (1024, 3072) (12.00 MiB) along axis 1 (1111929:sharding.py:89)
+18:28:26.900 [I] Sharding .ema_params['PaliGemma']['llm']['layers']['attn']['attn_vec_einsum']['w'].value of shape (18, 8, 256, 2048) (288.00 MiB) along axis 3 (1111929:sharding.py:89)
+18:28:26.900 [I] Sharding .ema_params['PaliGemma']['llm']['layers']['attn']['attn_vec_einsum_1']['w'].value of shape (18, 8, 256, 1024) (144.00 MiB) along axis 3 (1111929:sharding.py:89)
+18:28:26.901 [I] Sharding .ema_params['PaliGemma']['llm']['layers']['attn']['kv_einsum']['w'].value of shape (18, 2, 1, 2048, 256) (72.00 MiB) along axis 3 (1111929:sharding.py:89)
+18:28:26.901 [I] Sharding .ema_params['PaliGemma']['llm']['layers']['attn']['kv_einsum_1']['w'].value of shape (18, 2, 1, 1024, 256) (36.00 MiB) along axis 3 (1111929:sharding.py:89)
+18:28:26.901 [I] Sharding .ema_params['PaliGemma']['llm']['layers']['attn']['q_einsum']['w'].value of shape (18, 8, 2048, 256) (288.00 MiB) along axis 2 (1111929:sharding.py:89)
+18:28:26.901 [I] Sharding .ema_params['PaliGemma']['llm']['layers']['attn']['q_einsum_1']['w'].value of shape (18, 8, 1024, 256) (144.00 MiB) along axis 2 (1111929:sharding.py:89)
+18:28:26.901 [I] Sharding .ema_params['PaliGemma']['llm']['layers']['mlp']['gating_einsum'].value of shape (18, 2, 2048, 16384) (4608.00 MiB) along axis 3 (1111929:sharding.py:89)
+18:28:26.901 [I] Sharding .ema_params['PaliGemma']['llm']['layers']['mlp']['linear'].value of shape (18, 16384, 2048) (2304.00 MiB) along axis 1 (1111929:sharding.py:89)
+18:28:26.901 [I] Sharding .ema_params['PaliGemma']['llm']['layers']['mlp_1']['gating_einsum'].value of shape (18, 2, 1024, 4096) (576.00 MiB) along axis 3 (1111929:sharding.py:89)
+18:28:26.901 [I] Sharding .ema_params['PaliGemma']['llm']['layers']['mlp_1']['linear'].value of shape (18, 4096, 1024) (288.00 MiB) along axis 1 (1111929:sharding.py:89)
+18:28:26.901 [I] Sharding .ema_params['PaliGemma']['llm']['layers']['pre_attention_norm_1']['Dense_0']['kernel'].value of shape (18, 1024, 3072) (216.00 MiB) along axis 2 (1111929:sharding.py:89)
+18:28:26.901 [I] Sharding .ema_params['PaliGemma']['llm']['layers']['pre_ffw_norm_1']['Dense_0']['kernel'].value of shape (18, 1024, 3072) (216.00 MiB) along axis 2 (1111929:sharding.py:89)
+18:28:26.902 [I] Sharding .ema_params['time_mlp_in']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (1111929:sharding.py:89)
+18:28:26.902 [I] Sharding .ema_params['time_mlp_out']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (1111929:sharding.py:89)
+18:28:26.903 [I] Created BasePyTreeCheckpointHandler: use_ocdbt=True, use_zarr3=False, pytree_metadata_options=PyTreeMetadataOptions(support_rich_types=False), array_metadata_store=<orbax.checkpoint._src.metadata.array_metadata_store.Store object at 0x7ff95e5f0dd0> (1111929:base_pytree_checkpoint_handler.py:334)
+18:28:26.931 [I] Restoring checkpoint from /llm_jzm/mt/models/openpi-assets/checkpoints/pi05_libero/params. (1111929:checkpointer.py:298)
+18:28:29.953 [I] [process=0] /jax/checkpoint/read/bytes_per_sec: 4.1 GiB/s (total bytes: 12.5 GiB) (time elapsed: 3 seconds) (per-host) (1111929:base_pytree_checkpoint_handler.py:114)
+18:28:29.954 [I] Finished restoring checkpoint in 3.02 seconds from /llm_jzm/mt/models/openpi-assets/checkpoints/pi05_libero/params. (1111929:checkpointer.py:309)
+/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/jax/_src/interpreters/mlir.py:1178: UserWarning: Some donated buffers were not usable: ShapedArray(float32[27,1152,4304]), ShapedArray(float32[27,4304,1152]), ShapedArray(float32[27,1152,16,72]), ShapedArray(float32[27,16,72,1152]), ShapedArray(float32[27,1152,16,72]), ShapedArray(float32[27,1152,16,72]), ShapedArray(float32[1152,2048]), ShapedArray(float32[257152,2048]), ShapedArray(float32[1024,3072]), ShapedArray(float32[18,8,256,2048]), ShapedArray(float32[18,2,1,2048,256]), ShapedArray(float32[18,8,2048,256]), ShapedArray(float32[18,2,2048,16384]), ShapedArray(float32[18,16384,2048]), ShapedArray(float32[18,2,1024,4096]), ShapedArray(float32[18,4096,1024]), ShapedArray(float32[18,1024,3072]), ShapedArray(float32[18,1024,3072]), ShapedArray(float32[1024,1024]), ShapedArray(float32[1024,1024]).
+See an explanation at https://jax.readthedocs.io/en/latest/faq.html#buffer-donation.
+  warnings.warn("Some donated buffers were not usable:"
+18:28:34.996 [I] Initialized train state:
+['PaliGemma']['img']['Transformer']['encoder_norm']['bias'].value: (1152,)@float32
+['PaliGemma']['img']['Transformer']['encoder_norm']['scale'].value: (1152,)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['LayerNorm_0']['bias'].value: (27, 1152)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['LayerNorm_0']['scale'].value: (27, 1152)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['LayerNorm_1']['bias'].value: (27, 1152)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['LayerNorm_1']['scale'].value: (27, 1152)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MlpBlock_0']['Dense_0']['bias'].value: (27, 4304)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MlpBlock_0']['Dense_0']['kernel'].value: (27, 1152, 4304)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MlpBlock_0']['Dense_1']['bias'].value: (27, 1152)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MlpBlock_0']['Dense_1']['kernel'].value: (27, 4304, 1152)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['key']['bias'].value: (27, 16, 72)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['key']['kernel'].value: (27, 1152, 16, 72)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['out']['bias'].value: (27, 1152)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['out']['kernel'].value: (27, 16, 72, 1152)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['query']['bias'].value: (27, 16, 72)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['query']['kernel'].value: (27, 1152, 16, 72)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['value']['bias'].value: (27, 16, 72)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['value']['kernel'].value: (27, 1152, 16, 72)@float32
+['PaliGemma']['img']['embedding']['bias'].value: (1152,)@float32
+['PaliGemma']['img']['embedding']['kernel'].value: (14, 14, 3, 1152)@float32
+['PaliGemma']['img']['head']['bias'].value: (2048,)@float32
+['PaliGemma']['img']['head']['kernel'].value: (1152, 2048)@float32
+['PaliGemma']['img']['pos_embedding'].value: (1, 256, 1152)@float32
+['PaliGemma']['llm']['embedder']['input_embedding'].value: (257152, 2048)@float32
+['PaliGemma']['llm']['final_norm']['scale'].value: (2048,)@float32
+['PaliGemma']['llm']['final_norm_1']['Dense_0']['bias'].value: (3072,)@float32
+['PaliGemma']['llm']['final_norm_1']['Dense_0']['kernel'].value: (1024, 3072)@float32
+['PaliGemma']['llm']['layers']['attn']['attn_vec_einsum']['w'].value: (18, 8, 256, 2048)@float32
+['PaliGemma']['llm']['layers']['attn']['attn_vec_einsum_1']['w'].value: (18, 8, 256, 1024)@float32
+['PaliGemma']['llm']['layers']['attn']['kv_einsum']['w'].value: (18, 2, 1, 2048, 256)@float32
+['PaliGemma']['llm']['layers']['attn']['kv_einsum_1']['w'].value: (18, 2, 1, 1024, 256)@float32
+['PaliGemma']['llm']['layers']['attn']['q_einsum']['w'].value: (18, 8, 2048, 256)@float32
+['PaliGemma']['llm']['layers']['attn']['q_einsum_1']['w'].value: (18, 8, 1024, 256)@float32
+['PaliGemma']['llm']['layers']['mlp']['gating_einsum'].value: (18, 2, 2048, 16384)@float32
+['PaliGemma']['llm']['layers']['mlp']['linear'].value: (18, 16384, 2048)@float32
+['PaliGemma']['llm']['layers']['mlp_1']['gating_einsum'].value: (18, 2, 1024, 4096)@float32
+['PaliGemma']['llm']['layers']['mlp_1']['linear'].value: (18, 4096, 1024)@float32
+['PaliGemma']['llm']['layers']['pre_attention_norm']['scale'].value: (18, 2048)@float32
+['PaliGemma']['llm']['layers']['pre_attention_norm_1']['Dense_0']['bias'].value: (18, 3072)@float32
+['PaliGemma']['llm']['layers']['pre_attention_norm_1']['Dense_0']['kernel'].value: (18, 1024, 3072)@float32
+['PaliGemma']['llm']['layers']['pre_ffw_norm']['scale'].value: (18, 2048)@float32
+['PaliGemma']['llm']['layers']['pre_ffw_norm_1']['Dense_0']['bias'].value: (18, 3072)@float32
+['PaliGemma']['llm']['layers']['pre_ffw_norm_1']['Dense_0']['kernel'].value: (18, 1024, 3072)@float32
+['action_in_proj']['bias'].value: (1024,)@float32
+['action_in_proj']['kernel'].value: (32, 1024)@float32
+['action_out_proj']['bias'].value: (32,)@float32
+['action_out_proj']['kernel'].value: (1024, 32)@float32
+['time_mlp_in']['bias'].value: (1024,)@float32
+['time_mlp_in']['kernel'].value: (1024, 1024)@float32
+['time_mlp_out']['bias'].value: (1024,)@float32
+['time_mlp_out']['kernel'].value: (1024, 1024)@float32 (1111929:train.py:238)
+ 10%|███████████▌                                                                                                        | 500/5000 [54:27<8:03:18,  6.44s/it]19:23:02.993 [I] [process=0][thread=MainThread][wait_until_finished] No Save Finalize thread to wait for. Returning. (1111929:checkpoint_manager.py:1987)
+Step 0: grad_norm=6.5509, loss=1.2103, param_norm=1831.9193
+Step 50: grad_norm=3.4352, loss=0.7889, param_norm=1831.9193
+Step 100: grad_norm=1.0136, loss=0.1656, param_norm=1831.9205
+Step 150: grad_norm=0.3617, loss=0.0339, param_norm=1831.9209
+Step 200: grad_norm=0.3106, loss=0.0242, param_norm=1831.9213
+Step 250: grad_norm=0.2592, loss=0.0195, param_norm=1831.9215
+Step 300: grad_norm=0.2260, loss=0.0165, param_norm=1831.9225
+Step 350: grad_norm=0.2035, loss=0.0155, param_norm=1831.9242
+Step 400: grad_norm=0.1778, loss=0.0141, param_norm=1831.9269
+Step 450: grad_norm=0.1593, loss=0.0134, param_norm=1831.9308
+Step 500: grad_norm=0.1603, loss=0.0134, param_norm=1831.9355
+19:23:02.994 [I] [process=0] Saving checkpoint at step 500                                        (1111929:checkpoint_manager.py:1408)
+19:23:02.996 [I] [process=0] Started async saving checkpoint to /llm_jzm/mt/openpi/checkpoints/pi05_gr1_nut_pouring_right/gr1_right_full_2gpu_02_01_final_step/500. (1111929:async_checkpointer.py:439)
+19:23:02.997 [I] Using ThreadSafeKeyValueSignalingClient                                          (1111929:signaling_client.py:332)
+19:23:03.014 [I] Creating tmp directory /llm_jzm/mt/openpi/checkpoints/pi05_gr1_nut_pouring_right/gr1_right_full_2gpu_02_01_final_step/500.orbax-checkpoint-tmp-0 (1111929:atomicity.py:144)
+19:23:03.022 [I] Wrote Metadata={'item_handlers': None, 'metrics': {}, 'performance_metrics': {}, 'init_timestamp_nsecs': 1769944983017159639, 'commit_timestamp_nsecs': None, 'custom_metadata': {}}, json={"item_handlers": null, "metrics": {}, "performance_metrics": {}, "init_timestamp_nsecs": 1769944983017159639, "commit_timestamp_nsecs": null, "custom_metadata": {}} to /llm_jzm/mt/openpi/checkpoints/pi05_gr1_nut_pouring_right/gr1_right_full_2gpu_02_01_final_step/500.orbax-checkpoint-tmp-0/_CHECKPOINT_METADATA (1111929:checkpoint.py:186)
+19:23:03.041 [I] Transferring arrays to host memory with options: use_replica_parallel=True, enable_pinned_host_transfer=False (1111929:replica_slices.py:341)
+19:23:03.041 [I] Creating tmp directory /llm_jzm/mt/openpi/checkpoints/pi05_gr1_nut_pouring_right/gr1_right_full_2gpu_02_01_final_step/500.orbax-checkpoint-tmp-0/assets.orbax-checkpoint-tmp-1 (1111929:atomicity.py:144)
+19:23:03.050 [I] Creating tmp directory /llm_jzm/mt/openpi/checkpoints/pi05_gr1_nut_pouring_right/gr1_right_full_2gpu_02_01_final_step/500.orbax-checkpoint-tmp-0/params.orbax-checkpoint-tmp-2 (1111929:atomicity.py:144)
+19:23:03.051 [I] Creating tmp directory /llm_jzm/mt/openpi/checkpoints/pi05_gr1_nut_pouring_right/gr1_right_full_2gpu_02_01_final_step/500.orbax-checkpoint-tmp-0/train_state.orbax-checkpoint-tmp-3 (1111929:atomicity.py:144)
+19:23:06.828 [I] Transferring arrays to host memory with options: use_replica_parallel=True, enable_pinned_host_transfer=False (1111929:replica_slices.py:341)
+19:23:06.832 [I] Array name: 'params.PaliGemma.llm.layers.mlp.gating_einsum.value', global shape: (18, 2, 2048, 16384), write shape: (18, 2, 2048, 8192), chosen chunk shape: (18, 2, 2048, 4096) (1111929:tensorstore_utils.py:408)
+19:23:07.000 [I] [process=0][thread=array_type_handler] Wrote 51 array_metadata.ArrayMetadata to /llm_jzm/mt/openpi/checkpoints/pi05_gr1_nut_pouring_right/gr1_right_full_2gpu_02_01_final_step/500.orbax-checkpoint-tmp-0/params.orbax-checkpoint-tmp-2/array_metadatas/process_0 (1111929:array_metadata_store.py:198)
+19:23:15.896 [I] [process=0] /jax/checkpoint/write/blocking_bytes_per_sec: 991.9 MiB/s (total bytes: 12.5 GiB) (time elapsed: 12 seconds) (per-host) (1111929:base_pytree_checkpoint_handler.py:114)
+19:23:15.901 [I] Array name: 'params.PaliGemma.llm.layers.mlp.gating_einsum.value', global shape: (18, 2, 2048, 16384), write shape: (18, 2, 2048, 8192), chosen chunk shape: (18, 2, 2048, 4096) (1111929:tensorstore_utils.py:408)
+19:23:15.903 [I] [process=0] /jax/checkpoint/write/blocking_bytes_per_sec: 2.9 GiB/s (total bytes: 37.5 GiB) (time elapsed: 12 seconds) (per-host) (1111929:base_pytree_checkpoint_handler.py:114)
+19:23:15.910 [I] Array name: 'opt_state.1.0.mu.PaliGemma.llm.layers.mlp.gating_einsum.value', global shape: (18, 2, 2048, 16384), write shape: (18, 2, 2048, 8192), chosen chunk shape: (18, 2, 2048, 4096) (1111929:tensorstore_utils.py:408)
+19:23:15.918 [I] Array name: 'opt_state.1.0.nu.PaliGemma.llm.layers.mlp.gating_einsum.value', global shape: (18, 2, 2048, 16384), write shape: (18, 2, 2048, 8192), chosen chunk shape: (18, 2, 2048, 4096) (1111929:tensorstore_utils.py:408)
+19:23:15.940 [I] [process=0][thread=async_save] Background save thread started.                   (1111929:async_checkpointer.py:77)
+19:23:15.943 [I] Finished blocking save in 12.95 seconds. Continuing to save asynchronously to /llm_jzm/mt/openpi/checkpoints/pi05_gr1_nut_pouring_right/gr1_right_full_2gpu_02_01_final_step/500. (1111929:async_checkpointer.py:548)
+19:23:15.974 [I] [process=0][thread=MainThread][step=500] Starting CheckpointManager Save Finalize thread=save_finalize (1111929:checkpoint_manager.py:1453)
+19:23:15.991 [I] [process=0][thread=save_finalize] Waiting for background save thread=async_save. (1111929:async_checkpointer.py:258)
+19:23:15.995 [I] {'step': 500, 'event_type': 'save', 'directory': '/llm_jzm/mt/openpi/checkpoints/pi05_gr1_nut_pouring_right/gr1_right_full_2gpu_02_01_final_step', 'reached_preemption': False, 'preemption_received_at': None, 'synchronous': False, 'wait_for_prev_start_time': 1769944982.9934866, 'wait_for_prev_duration_secs': 0.0004658699035644531, 'checkpointer_blocking_start_time': 1769944982.9951038, 'checkpointer_blocking_duration_secs': 12.979435443878174, 'get_old_steps_start_time': 1769944995.9746144, 'get_old_steps_duration_secs': 2.765655517578125e-05, 'checkpoint_manager_blocking_start_time': 1769944982.9928615, 'checkpoint_manager_blocking_duration_secs': 13.002662897109985} (1111929:standard_logger.py:34)
+ 10%|███████████▌                                                                                                       | 501/5000 [54:40<13:15:08, 10.60s/it]19:23:16.096 [I] [process=0][thread=array_type_handler] Wrote 156 array_metadata.ArrayMetadata to /llm_jzm/mt/openpi/checkpoints/pi05_gr1_nut_pouring_right/gr1_right_full_2gpu_02_01_final_step/500.orbax-checkpoint-tmp-0/train_state.orbax-checkpoint-tmp-3/array_metadatas/process_0 (1111929:array_metadata_store.py:198)
+ 10%|███████████▋                                                                                                        | 504/5000 [54:59<9:48:09,  7.85s/it]19:23:36.535 [I] [process=0] /jax/checkpoint/write/bytes_per_sec: 381.5 MiB/s (total bytes: 12.5 GiB) (time elapsed: 33 seconds) (per-host) (1111929:base_pytree_checkpoint_handler.py:114)
+19:23:37.988 [E] [process=0] Failed to run 5 Handler Commit operations or the Commit callback in background save thread, directory: /llm_jzm/mt/openpi/checkpoints/pi05_gr1_nut_pouring_right/gr1_right_full_2gpu_02_01_final_step/500 (1111929:async_checkpointer.py:222)
+Traceback (most recent call last):
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/checkpointers/async_checkpointer.py", line 208, in _thread_func
+    _background_wait_for_commit_futures(
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/checkpointers/async_checkpointer.py", line 86, in _background_wait_for_commit_futures
+    commit_future.result()
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/futures/future.py", line 174, in result
+    f.result(timeout=time_remaining)
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/futures/future.py", line 397, in result
+    return self._f.result(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/futures/future.py", line 348, in result
+    return self._t.result(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/futures/future.py", line 297, in result
+    self.join(timeout=timeout)
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/futures/future.py", line 294, in join
+    raise self._exception
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/futures/future.py", line 281, in run
+    super().run()
+  File "/llm_jzm/mt/conda_envs/pi0/lib/python3.11/threading.py", line 982, in run
+    self._target(*self._args, **self._kwargs)
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/futures/future.py", line 230, in _target_setting_result
+    self._result = target()
+                   ^^^^^^^^
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/futures/future.py", line 341, in <lambda>
+    target=lambda: asyncio_utils.run_sync(coro),
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/asyncio_utils.py", line 50, in run_sync
+    return asyncio.run(coro)
+           ^^^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/conda_envs/pi0/lib/python3.11/asyncio/runners.py", line 190, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/conda_envs/pi0/lib/python3.11/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/conda_envs/pi0/lib/python3.11/asyncio/base_events.py", line 654, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/handlers/base_pytree_checkpoint_handler.py", line 887, in _write_metadata_after_commits
+    await asyncio.to_thread(commit_future.result)
+  File "/llm_jzm/mt/conda_envs/pi0/lib/python3.11/asyncio/threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/conda_envs/pi0/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/futures/future.py", line 397, in result
+    return self._f.result(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/futures/future.py", line 348, in result
+    return self._t.result(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/futures/future.py", line 297, in result
+    self.join(timeout=timeout)
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/futures/future.py", line 294, in join
+    raise self._exception
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/futures/future.py", line 281, in run
+    super().run()
+  File "/llm_jzm/mt/conda_envs/pi0/lib/python3.11/threading.py", line 982, in run
+    self._target(*self._args, **self._kwargs)
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/futures/future.py", line 230, in _target_setting_result
+    self._result = target()
+                   ^^^^^^^^
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/futures/future.py", line 341, in <lambda>
+    target=lambda: asyncio_utils.run_sync(coro),
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/asyncio_utils.py", line 50, in run_sync
+    return asyncio.run(coro)
+           ^^^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/conda_envs/pi0/lib/python3.11/asyncio/runners.py", line 190, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/conda_envs/pi0/lib/python3.11/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/conda_envs/pi0/lib/python3.11/asyncio/base_events.py", line 654, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/serialization/type_handlers.py", line 1105, in _background_serialize
+    await asyncio.gather(*write_coros)
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/serialization/serialization.py", line 329, in async_serialize_from_host
+    await asyncio.gather(*write_coros)
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/serialization/serialization.py", line 317, in write_fragment
+    await t[fragment.index].write(
+ValueError: RESOURCE_EXHAUSTED: Error writing "opt_state.1.0.mu.PaliGemma.llm.layers.mlp.gating_einsum.value/0.0.0.0" in OCDBT database at local file "/llm_jzm/mt/openpi/checkpoints/pi05_gr1_nut_pouring_right/gr1_right_full_2gpu_02_01_final_step/500.orbax-checkpoint-tmp-0/train_state.orbax-checkpoint-tmp-3/ocdbt.process_0/": Failed writing: "/llm_jzm/mt/openpi/checkpoints/pi05_gr1_nut_pouring_right/gr1_right_full_2gpu_02_01_final_step/500.orbax-checkpoint-tmp-0/train_state.orbax-checkpoint-tmp-3/ocdbt.process_0/d/5e23180659c7e93ffeaa561a3eb18473.__lock": Failed to write to file [OS error 28: ENOSPC No space left on device] [source locations='tensorstore/internal/os/file_util_posix.cc:343\ntensorstore/kvstore/file/file_key_value_store.cc:603\ntensorstore/kvstore/file/file_key_value_store.cc:603\ntensorstore/kvstore/file/file_key_value_store.cc:668\ntensorstore/kvstore/transaction.cc:133']
+19:23:37.993 [I] [process=0][thread=save_finalize] Done with waiting for background save thread=async_save. (1111929:async_checkpointer.py:266)
+ 20%|██████████████████████▌                                                                                          | 1000/5000 [1:49:03<7:11:19,  6.47s/it]20:17:38.212 [I] [process=0][thread=MainThread][step=500][wait_until_finished] Waiting for Save Finalize thread (save_finalize) to complete. (1111929:checkpoint_manager.py:1998)
+Step 550: grad_norm=0.1475, loss=0.0132, param_norm=1831.9415
+Step 600: grad_norm=0.1288, loss=0.0109, param_norm=1831.9475
+Step 650: grad_norm=0.1237, loss=0.0111, param_norm=1831.9537
+Step 700: grad_norm=0.1278, loss=0.0111, param_norm=1831.9604
+Step 750: grad_norm=0.1189, loss=0.0098, param_norm=1831.9674
+Step 800: grad_norm=0.1086, loss=0.0094, param_norm=1831.9734
+Step 850: grad_norm=0.1053, loss=0.0090, param_norm=1831.9799
+Step 900: grad_norm=0.1056, loss=0.0094, param_norm=1831.9868
+Step 950: grad_norm=0.0979, loss=0.0083, param_norm=1831.9939
+Step 1000: grad_norm=0.1020, loss=0.0084, param_norm=1832.0006
+20:17:38.213 [E] [process=0][thread=MainThread][step=500][wait_until_finished] Save Finalize thread (save_finalize) failed. (1111929:checkpoint_manager.py:2020)
+Traceback (most recent call last):
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/checkpoint_manager.py", line 2009, in wait_until_finished
+    self._finalize_thread.get_not_none().join()
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/checkpoint_manager.py", line 160, in join
+    raise self.exception
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/checkpoint_manager.py", line 147, in run
+    super().run()
+  File "/llm_jzm/mt/conda_envs/pi0/lib/python3.11/threading.py", line 982, in run
+    self._target(*self._args, **self._kwargs)
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/checkpoint_manager.py", line 2085, in _finalize
+    self._wait_for_checkpointers()
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/checkpoint_manager.py", line 1969, in _wait_for_checkpointers
+    self._checkpointer.wait_until_finished()  # pytype: disable=attribute-error
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/checkpointers/async_checkpointer.py", line 567, in wait_until_finished
+    self._async_manager.wait_until_finished()
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/checkpointers/async_checkpointer.py", line 274, in wait_until_finished
+    self.check_for_errors()
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/checkpointers/async_checkpointer.py", line 249, in check_for_errors
+    raise exception  # pylint: disable=raising-bad-type
+    ^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/checkpointers/async_checkpointer.py", line 208, in _thread_func
+    _background_wait_for_commit_futures(
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/checkpointers/async_checkpointer.py", line 86, in _background_wait_for_commit_futures
+    commit_future.result()
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/futures/future.py", line 174, in result
+    f.result(timeout=time_remaining)
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/futures/future.py", line 397, in result
+    return self._f.result(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/futures/future.py", line 348, in result
+    return self._t.result(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/futures/future.py", line 297, in result
+    self.join(timeout=timeout)
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/futures/future.py", line 294, in join
+    raise self._exception
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/futures/future.py", line 281, in run
+    super().run()
+  File "/llm_jzm/mt/conda_envs/pi0/lib/python3.11/threading.py", line 982, in run
+    self._target(*self._args, **self._kwargs)
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/futures/future.py", line 230, in _target_setting_result
+    self._result = target()
+                   ^^^^^^^^
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/futures/future.py", line 341, in <lambda>
+    target=lambda: asyncio_utils.run_sync(coro),
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/asyncio_utils.py", line 50, in run_sync
+    return asyncio.run(coro)
+           ^^^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/conda_envs/pi0/lib/python3.11/asyncio/runners.py", line 190, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/conda_envs/pi0/lib/python3.11/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/conda_envs/pi0/lib/python3.11/asyncio/base_events.py", line 654, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/handlers/base_pytree_checkpoint_handler.py", line 887, in _write_metadata_after_commits
+    await asyncio.to_thread(commit_future.result)
+  File "/llm_jzm/mt/conda_envs/pi0/lib/python3.11/asyncio/threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/conda_envs/pi0/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/futures/future.py", line 397, in result
+    return self._f.result(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/futures/future.py", line 348, in result
+    return self._t.result(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/futures/future.py", line 297, in result
+    self.join(timeout=timeout)
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/futures/future.py", line 294, in join
+    raise self._exception
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/futures/future.py", line 281, in run
+    super().run()
+  File "/llm_jzm/mt/conda_envs/pi0/lib/python3.11/threading.py", line 982, in run
+    self._target(*self._args, **self._kwargs)
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/futures/future.py", line 230, in _target_setting_result
+    self._result = target()
+                   ^^^^^^^^
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/futures/future.py", line 341, in <lambda>
+    target=lambda: asyncio_utils.run_sync(coro),
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/asyncio_utils.py", line 50, in run_sync
+    return asyncio.run(coro)
+           ^^^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/conda_envs/pi0/lib/python3.11/asyncio/runners.py", line 190, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/conda_envs/pi0/lib/python3.11/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/conda_envs/pi0/lib/python3.11/asyncio/base_events.py", line 654, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/serialization/type_handlers.py", line 1105, in _background_serialize
+    await asyncio.gather(*write_coros)
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/serialization/serialization.py", line 329, in async_serialize_from_host
+    await asyncio.gather(*write_coros)
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/serialization/serialization.py", line 317, in write_fragment
+    await t[fragment.index].write(
+ValueError: RESOURCE_EXHAUSTED: Error writing "opt_state.1.0.mu.PaliGemma.llm.layers.mlp.gating_einsum.value/0.0.0.0" in OCDBT database at local file "/llm_jzm/mt/openpi/checkpoints/pi05_gr1_nut_pouring_right/gr1_right_full_2gpu_02_01_final_step/500.orbax-checkpoint-tmp-0/train_state.orbax-checkpoint-tmp-3/ocdbt.process_0/": Failed writing: "/llm_jzm/mt/openpi/checkpoints/pi05_gr1_nut_pouring_right/gr1_right_full_2gpu_02_01_final_step/500.orbax-checkpoint-tmp-0/train_state.orbax-checkpoint-tmp-3/ocdbt.process_0/d/5e23180659c7e93ffeaa561a3eb18473.__lock": Failed to write to file [OS error 28: ENOSPC No space left on device] [source locations='tensorstore/internal/os/file_util_posix.cc:343\ntensorstore/kvstore/file/file_key_value_store.cc:603\ntensorstore/kvstore/file/file_key_value_store.cc:603\ntensorstore/kvstore/file/file_key_value_store.cc:668\ntensorstore/kvstore/transaction.cc:133']
+ 20%|██████████████████████▌                                                                                          | 1000/5000 [1:49:03<7:16:12,  6.54s/it]
+Traceback (most recent call last):
+  File "/llm_jzm/mt/openpi/scripts/train.py", line 280, in <module>
+    main(_config.cli())
+  File "/llm_jzm/mt/openpi/scripts/train.py", line 273, in main
+    _checkpoints.save_state(checkpoint_manager, train_state, data_loader, step)
+  File "/llm_jzm/mt/openpi/src/openpi/training/checkpoints.py", line 86, in save_state
+    checkpoint_manager.save(step, items)
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/checkpoint_manager.py", line 1315, in save
+    self.wait_until_finished()
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/checkpoint_manager.py", line 2009, in wait_until_finished
+    self._finalize_thread.get_not_none().join()
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/checkpoint_manager.py", line 160, in join
+    raise self.exception
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/checkpoint_manager.py", line 147, in run
+    super().run()
+  File "/llm_jzm/mt/conda_envs/pi0/lib/python3.11/threading.py", line 982, in run
+    self._target(*self._args, **self._kwargs)
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/checkpoint_manager.py", line 2085, in _finalize
+    self._wait_for_checkpointers()
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/checkpoint_manager.py", line 1969, in _wait_for_checkpointers
+    self._checkpointer.wait_until_finished()  # pytype: disable=attribute-error
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/checkpointers/async_checkpointer.py", line 567, in wait_until_finished
+    self._async_manager.wait_until_finished()
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/checkpointers/async_checkpointer.py", line 274, in wait_until_finished
+    self.check_for_errors()
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/checkpointers/async_checkpointer.py", line 249, in check_for_errors
+    raise exception  # pylint: disable=raising-bad-type
+    ^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/checkpointers/async_checkpointer.py", line 208, in _thread_func
+    _background_wait_for_commit_futures(
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/checkpointers/async_checkpointer.py", line 86, in _background_wait_for_commit_futures
+    commit_future.result()
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/futures/future.py", line 174, in result
+    f.result(timeout=time_remaining)
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/futures/future.py", line 397, in result
+    return self._f.result(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/futures/future.py", line 348, in result
+    return self._t.result(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/futures/future.py", line 297, in result
+    self.join(timeout=timeout)
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/futures/future.py", line 294, in join
+    raise self._exception
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/futures/future.py", line 281, in run
+    super().run()
+  File "/llm_jzm/mt/conda_envs/pi0/lib/python3.11/threading.py", line 982, in run
+    self._target(*self._args, **self._kwargs)
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/futures/future.py", line 230, in _target_setting_result
+    self._result = target()
+                   ^^^^^^^^
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/futures/future.py", line 341, in <lambda>
+    target=lambda: asyncio_utils.run_sync(coro),
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/asyncio_utils.py", line 50, in run_sync
+    return asyncio.run(coro)
+           ^^^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/conda_envs/pi0/lib/python3.11/asyncio/runners.py", line 190, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/conda_envs/pi0/lib/python3.11/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/conda_envs/pi0/lib/python3.11/asyncio/base_events.py", line 654, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/handlers/base_pytree_checkpoint_handler.py", line 887, in _write_metadata_after_commits
+    await asyncio.to_thread(commit_future.result)
+  File "/llm_jzm/mt/conda_envs/pi0/lib/python3.11/asyncio/threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/conda_envs/pi0/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/futures/future.py", line 397, in result
+    return self._f.result(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/futures/future.py", line 348, in result
+    return self._t.result(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/futures/future.py", line 297, in result
+    self.join(timeout=timeout)
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/futures/future.py", line 294, in join
+    raise self._exception
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/futures/future.py", line 281, in run
+    super().run()
+  File "/llm_jzm/mt/conda_envs/pi0/lib/python3.11/threading.py", line 982, in run
+    self._target(*self._args, **self._kwargs)
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/futures/future.py", line 230, in _target_setting_result
+    self._result = target()
+                   ^^^^^^^^
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/futures/future.py", line 341, in <lambda>
+    target=lambda: asyncio_utils.run_sync(coro),
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/asyncio_utils.py", line 50, in run_sync
+    return asyncio.run(coro)
+           ^^^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/conda_envs/pi0/lib/python3.11/asyncio/runners.py", line 190, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/conda_envs/pi0/lib/python3.11/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/conda_envs/pi0/lib/python3.11/asyncio/base_events.py", line 654, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/serialization/type_handlers.py", line 1105, in _background_serialize
+    await asyncio.gather(*write_coros)
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/serialization/serialization.py", line 329, in async_serialize_from_host
+    await asyncio.gather(*write_coros)
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/orbax/checkpoint/_src/serialization/serialization.py", line 317, in write_fragment
+    await t[fragment.index].write(
+ValueError: RESOURCE_EXHAUSTED: Error writing "opt_state.1.0.mu.PaliGemma.llm.layers.mlp.gating_einsum.value/0.0.0.0" in OCDBT database at local file "/llm_jzm/mt/openpi/checkpoints/pi05_gr1_nut_pouring_right/gr1_right_full_2gpu_02_01_final_step/500.orbax-checkpoint-tmp-0/train_state.orbax-checkpoint-tmp-3/ocdbt.process_0/": Failed writing: "/llm_jzm/mt/openpi/checkpoints/pi05_gr1_nut_pouring_right/gr1_right_full_2gpu_02_01_final_step/500.orbax-checkpoint-tmp-0/train_state.orbax-checkpoint-tmp-3/ocdbt.process_0/d/5e23180659c7e93ffeaa561a3eb18473.__lock": Failed to write to file [OS error 28: ENOSPC No space left on device] [source locations='tensorstore/internal/os/file_util_posix.cc:343\ntensorstore/kvstore/file/file_key_value_store.cc:603\ntensorstore/kvstore/file/file_key_value_store.cc:603\ntensorstore/kvstore/file/file_key_value_store.cc:668\ntensorstore/kvstore/transaction.cc:133']

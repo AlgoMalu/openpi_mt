@@ -1,0 +1,15 @@
+{"time":"2026-02-28T23:09:00.107693513+08:00","level":"INFO","msg":"stream: starting","core version":"0.19.11","symlink path":"/llm_jzm/mt/openpi/wandb/run-20260228_230900-63u59ayu/logs/debug-core.log"}
+{"time":"2026-02-28T23:09:01.365749585+08:00","level":"INFO","msg":"created new stream","id":"63u59ayu"}
+{"time":"2026-02-28T23:09:01.365816853+08:00","level":"INFO","msg":"stream: started","id":"63u59ayu"}
+{"time":"2026-02-28T23:09:01.365842407+08:00","level":"INFO","msg":"writer: Do: started","stream_id":"63u59ayu"}
+{"time":"2026-02-28T23:09:01.365877644+08:00","level":"INFO","msg":"sender: started","stream_id":"63u59ayu"}
+{"time":"2026-02-28T23:09:01.365859528+08:00","level":"INFO","msg":"handler: started","stream_id":"63u59ayu"}
+{"time":"2026-02-28T23:09:02.160098978+08:00","level":"INFO","msg":"Starting system monitor"}
+{"time":"2026-02-28T23:10:07.470355148+08:00","level":"INFO","msg":"stream: closing","id":"63u59ayu"}
+{"time":"2026-02-28T23:10:07.470403461+08:00","level":"INFO","msg":"Stopping system monitor"}
+{"time":"2026-02-28T23:10:07.470482092+08:00","level":"INFO","msg":"Stopped system monitor"}
+{"time":"2026-02-28T23:10:11.219850819+08:00","level":"INFO","msg":"fileTransfer: Close: file transfer manager closed"}
+{"time":"2026-02-28T23:10:19.10451479+08:00","level":"INFO","msg":"handler: closed","stream_id":"63u59ayu"}
+{"time":"2026-02-28T23:10:19.104620779+08:00","level":"INFO","msg":"sender: closed","stream_id":"63u59ayu"}
+{"time":"2026-02-28T23:10:19.104606964+08:00","level":"INFO","msg":"writer: Close: closed","stream_id":"63u59ayu"}
+{"time":"2026-02-28T23:10:19.104778025+08:00","level":"INFO","msg":"stream: closed","id":"63u59ayu"}

@@ -1,0 +1,25 @@
+_wandb:
+    value:
+        cli_version: 0.24.1
+        e:
+            qvoinscbdhkg46mm8u5kfcro91b3bqn6:
+                email: fth163lernen@163.com
+                executable: /llm_jzm/mt/openpi/.venv/bin/python
+                git:
+                    remote: git@github.com:TH-666/mt.git
+                host: pm-364c0001
+                os: Linux-5.15.0-127-generic-x86_64-with-glibc2.35
+                program: <stdin>
+                python: CPython 3.11.14
+                root: /llm_jzm/mt/openpi
+                startedAt: "2026-02-01T04:13:46.781027Z"
+                writerId: qvoinscbdhkg46mm8u5kfcro91b3bqn6
+        m: []
+        python_version: 3.11.14
+        t:
+            "3":
+                - 2
+            "4": 3.11.14
+            "5": 0.24.1
+            "12": 0.24.1
+            "13": linux-x86_64

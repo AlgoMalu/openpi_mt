@@ -1,0 +1,108 @@
+11:16:16.592 [I] Loaded norm stats from /llm_jzm/mt/openpi/assets/pi05_gr1_nut_pouring_pre/gr1_nut_pouring_pre (2935990:config.py:197)
+11:16:16.595 [I] data_config: DataConfig(repo_id='/llm_jzm/mt/data/gr1_nut_pouring_pre_lerobot', asset_id='gr1_nut_pouring_pre', norm_stats={'state': NormStats(mean=array([-0.18512723,  0.37584397,  1.1846168 ,  0.61475265,  0.58220601,
+       -0.23937063,  0.10306631, -0.87042546, -0.98043567, -0.99052453,
+       -0.97064257, -1.51144814,  0.15766983, -0.29006007, -0.21735966,
+       -0.33347756,  0.94591796,  0.08528075]), std=array([0.1011039 , 0.0668932 , 0.09799927, 0.06343782, 0.08568867,
+       0.22710142, 0.39019543, 0.57650262, 0.64765233, 0.65102011,
+       0.64045864, 0.26810375, 0.29619655, 0.58266574, 0.61339986,
+       0.69089705, 0.21843711, 0.42934054]), q01=array([-0.35719354,  0.22021955,  1.06310463,  0.47251331,  0.46282887,
+       -0.50029693, -0.65082867, -1.47694279, -1.56569049, -1.56568293,
+       -1.5573296 , -1.72895543, -0.85422748, -1.67475069, -1.56128677,
+       -1.63052073,  0.51581793, -0.23778301]), q99=array([-2.65959034e-03,  4.93119437e-01,  1.44958270e+00,  7.52773589e-01,
+        7.64416096e-01,  2.35689821e-01,  5.02361895e-01,  9.67817182e-04,
+        7.91973986e-04,  5.20672174e-04,  5.68547551e-04, -7.75956431e-01,
+        3.59719395e-01,  3.61347508e-01,  3.64417604e-01,  3.67715044e-01,
+        1.17144838e+00,  8.84226586e-01])), 'actions': NormStats(mean=array([-0.76019406,  0.08597874,  0.2871483 , -0.0600097 , -0.39157167,
+        0.11240201, -0.94843376, -1.01122558, -1.05428267, -1.06117833,
+       -1.05531788, -1.50906384, -0.88547862, -0.88782066, -0.88623738,
+       -0.89722443,  1.00459659,  0.59411436]), std=array([0.48274407, 0.04364495, 0.26931813, 0.02530531, 0.43505624,
+       0.03208557, 0.37278172, 0.67196625, 0.69193107, 0.6921851 ,
+       0.69332433, 0.29711384, 0.        , 0.        , 0.00786193,
+       0.0055833 , 0.24705414, 0.00572821]), q01=array([-1.70278225, -0.00752735, -0.02648302, -0.11112543, -1.34403676,
+        0.00505852, -1.75265722, -1.57099974, -1.57099986, -1.57099986,
+       -1.57099986, -1.74099743, -0.88547993, -0.88783503, -0.88626492,
+       -0.897255  ,  0.59926678,  0.59402111]), q99=array([ 1.30513961e-01,  1.64892690e-01,  9.31091935e-01, -2.82145214e-04,
+        1.11498281e-01,  1.74024831e-01, -9.72761281e-02,  6.85600099e-04,
+        6.85600075e-04,  6.85600075e-04,  6.85600075e-04, -7.29129725e-01,
+       -8.85479927e-01, -8.87835026e-01, -8.86264920e-01, -8.97255003e-01,
+        1.22075576e+00,  5.94021106e-01]))}, repack_transforms=Group(inputs=[RepackTransform(structure={'observation/image': 'image', 'observation/state': 'state', 'actions': 'actions', 'prompt': 'prompt'})], outputs=()), data_transforms=Group(inputs=[Gr1Inputs(model_type=<ModelType.PI05: 'pi05'>)], outputs=[Gr1Outputs(action_dim=18)]), model_transforms=Group(inputs=[InjectDefaultPrompt(prompt=None), ResizeImages(height=224, width=224), TokenizePrompt(tokenizer=<openpi.models.tokenizer.PaligemmaTokenizer object at 0x7f4e4f3567d0>, discrete_state_input=False), PadStatesAndActions(model_action_dim=32)], outputs=()), use_quantile_norm=True, action_sequence_keys=('actions',), prompt_from_task=True, rlds_data_dir=None, action_space=None, filter_dict_path=None) (2935990:data_loader.py:288)
+Resolving data files: 100%|████████████████████████████████████████████████████████████████████████████████████████████| 1000/1000 [00:00<00:00, 19356.51it/s]
+Loading dataset shards: 100%|████████████████████████████████████████████████████████████████████████████████████████████████| 23/23 [00:00<00:00, 515.54it/s]
+11:16:23.351 [I] local_batch_size: 256                                                            (2935990:data_loader.py:369)
+11:17:51.108 [I] Initialized data loader:
+[0].images['base_0_rgb']: (256, 224, 224, 3)@float32
+[0].images['left_wrist_0_rgb']: (256, 224, 224, 3)@float32
+[0].images['right_wrist_0_rgb']: (256, 224, 224, 3)@float32
+[0].image_masks['base_0_rgb']: (256,)@bool
+[0].image_masks['left_wrist_0_rgb']: (256,)@bool
+[0].image_masks['right_wrist_0_rgb']: (256,)@bool
+[0].state: (256, 32)@float32
+[0].tokenized_prompt: (256, 200)@int32
+[0].tokenized_prompt_mask: (256, 200)@bool
+[1]: (256, 10, 32)@float32 (2935990:train.py:227)
+11:17:53.709 [I] Created BasePyTreeCheckpointHandler: use_ocdbt=True, use_zarr3=False, pytree_metadata_options=PyTreeMetadataOptions(support_rich_types=False), array_metadata_store=<orbax.checkpoint._src.metadata.array_metadata_store.Store object at 0x7f4fee6879d0> (2935990:base_pytree_checkpoint_handler.py:334)
+11:17:53.747 [I] Restoring checkpoint from /llm_jzm/mt/models/openpi-assets/checkpoints/pi05_libero/params. (2935990:checkpointer.py:298)
+11:18:00.154 [I] [process=0] /jax/checkpoint/read/bytes_per_sec: 2.0 GiB/s (total bytes: 12.5 GiB) (time elapsed: 6 seconds) (per-host) (2935990:base_pytree_checkpoint_handler.py:114)
+11:18:00.156 [I] Finished restoring checkpoint in 6.41 seconds from /llm_jzm/mt/models/openpi-assets/checkpoints/pi05_libero/params. (2935990:checkpointer.py:309)
+11:18:06.088 [I] Initialized train state:
+['PaliGemma']['img']['Transformer']['encoder_norm']['bias'].value: (1152,)@float32
+['PaliGemma']['img']['Transformer']['encoder_norm']['scale'].value: (1152,)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['LayerNorm_0']['bias'].value: (27, 1152)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['LayerNorm_0']['scale'].value: (27, 1152)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['LayerNorm_1']['bias'].value: (27, 1152)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['LayerNorm_1']['scale'].value: (27, 1152)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MlpBlock_0']['Dense_0']['bias'].value: (27, 4304)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MlpBlock_0']['Dense_0']['kernel'].value: (27, 1152, 4304)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MlpBlock_0']['Dense_1']['bias'].value: (27, 1152)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MlpBlock_0']['Dense_1']['kernel'].value: (27, 4304, 1152)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['key']['bias'].value: (27, 16, 72)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['key']['kernel'].value: (27, 1152, 16, 72)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['out']['bias'].value: (27, 1152)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['out']['kernel'].value: (27, 16, 72, 1152)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['query']['bias'].value: (27, 16, 72)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['query']['kernel'].value: (27, 1152, 16, 72)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['value']['bias'].value: (27, 16, 72)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['value']['kernel'].value: (27, 1152, 16, 72)@float32
+['PaliGemma']['img']['embedding']['bias'].value: (1152,)@float32
+['PaliGemma']['img']['embedding']['kernel'].value: (14, 14, 3, 1152)@float32
+['PaliGemma']['img']['head']['bias'].value: (2048,)@float32
+['PaliGemma']['img']['head']['kernel'].value: (1152, 2048)@float32
+['PaliGemma']['img']['pos_embedding'].value: (1, 256, 1152)@float32
+['PaliGemma']['llm']['embedder']['input_embedding'].value: (257152, 2048)@float32
+['PaliGemma']['llm']['final_norm']['scale'].value: (2048,)@float32
+['PaliGemma']['llm']['final_norm_1']['Dense_0']['bias'].value: (3072,)@float32
+['PaliGemma']['llm']['final_norm_1']['Dense_0']['kernel'].value: (1024, 3072)@float32
+['PaliGemma']['llm']['layers']['attn']['attn_vec_einsum']['w'].value: (18, 8, 256, 2048)@float32
+['PaliGemma']['llm']['layers']['attn']['attn_vec_einsum_1']['w'].value: (18, 8, 256, 1024)@float32
+['PaliGemma']['llm']['layers']['attn']['kv_einsum']['w'].value: (18, 2, 1, 2048, 256)@float32
+['PaliGemma']['llm']['layers']['attn']['kv_einsum_1']['w'].value: (18, 2, 1, 1024, 256)@float32
+['PaliGemma']['llm']['layers']['attn']['q_einsum']['w'].value: (18, 8, 2048, 256)@float32
+['PaliGemma']['llm']['layers']['attn']['q_einsum_1']['w'].value: (18, 8, 1024, 256)@float32
+['PaliGemma']['llm']['layers']['mlp']['gating_einsum'].value: (18, 2, 2048, 16384)@float32
+['PaliGemma']['llm']['layers']['mlp']['linear'].value: (18, 16384, 2048)@float32
+['PaliGemma']['llm']['layers']['mlp_1']['gating_einsum'].value: (18, 2, 1024, 4096)@float32
+['PaliGemma']['llm']['layers']['mlp_1']['linear'].value: (18, 4096, 1024)@float32
+['PaliGemma']['llm']['layers']['pre_attention_norm']['scale'].value: (18, 2048)@float32
+['PaliGemma']['llm']['layers']['pre_attention_norm_1']['Dense_0']['bias'].value: (18, 3072)@float32
+['PaliGemma']['llm']['layers']['pre_attention_norm_1']['Dense_0']['kernel'].value: (18, 1024, 3072)@float32
+['PaliGemma']['llm']['layers']['pre_ffw_norm']['scale'].value: (18, 2048)@float32
+['PaliGemma']['llm']['layers']['pre_ffw_norm_1']['Dense_0']['bias'].value: (18, 3072)@float32
+['PaliGemma']['llm']['layers']['pre_ffw_norm_1']['Dense_0']['kernel'].value: (18, 1024, 3072)@float32
+['action_in_proj']['bias'].value: (1024,)@float32
+['action_in_proj']['kernel'].value: (32, 1024)@float32
+['action_out_proj']['bias'].value: (32,)@float32
+['action_out_proj']['kernel'].value: (1024, 32)@float32
+['time_mlp_in']['bias'].value: (1024,)@float32
+['time_mlp_in']['kernel'].value: (1024, 1024)@float32
+['time_mlp_out']['bias'].value: (1024,)@float32
+['time_mlp_out']['kernel'].value: (1024, 1024)@float32 (2935990:train.py:238)
+  0%|                                                                                                                               | 0/20000 [05:25<?, ?it/s]
+Traceback (most recent call last):
+  File "/llm_jzm/mt/openpi/scripts/train.py", line 280, in <module>
+    main(_config.cli())
+  File "/llm_jzm/mt/openpi/scripts/train.py", line 261, in main
+    train_state, info = ptrain_step(train_rng, train_state, batch)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+jaxlib.xla_extension.XlaRuntimeError: RESOURCE_EXHAUSTED: Out of memory while trying to allocate 104231733896 bytes.
+--------------------
+For simplicity, JAX has removed its internal frames from the traceback of the following exception. Set JAX_TRACEBACK_FILTERING=off to include these.

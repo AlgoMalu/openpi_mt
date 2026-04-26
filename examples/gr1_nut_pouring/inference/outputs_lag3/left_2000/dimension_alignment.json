@@ -1,0 +1,23 @@
+{
+  "job_name": "left",
+  "policy_config": "pi05_gr1_nut_pouring_left",
+  "checkpoint": {
+    "checkpoint_dir": "/llm_jzm/mt/openpi/checkpoints/pi05_gr1_nut_pouring_left/gr1_left_lag3_hw3_arm1/2000",
+    "norm_stats_path": "/llm_jzm/mt/openpi/checkpoints/pi05_gr1_nut_pouring_left/gr1_left_lag3_hw3_arm1/2000/assets/gr1_nut_pouring_left/norm_stats.json",
+    "state_dim": 13,
+    "action_dim": 13
+  },
+  "dataset": {
+    "dataset_dir": "/llm_jzm/mt/data/gr1_nut_pouring_left_lerobot_test",
+    "info_json": "/llm_jzm/mt/data/gr1_nut_pouring_left_lerobot_test/meta/info.json",
+    "state_dim": 13,
+    "action_dim": 13,
+    "image_shape": [
+      256,
+      256,
+      3
+    ]
+  },
+  "state_dim_match": true,
+  "action_dim_match": true
+}

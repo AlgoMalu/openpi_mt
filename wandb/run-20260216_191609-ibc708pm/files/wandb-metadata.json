@@ -1,0 +1,101 @@
+{
+  "os": "Linux-5.15.0-127-generic-x86_64-with-glibc2.35",
+  "python": "CPython 3.11.14",
+  "startedAt": "2026-02-16T11:16:09.782591Z",
+  "args": [
+    "pi05_gr1_nut_pouring_left",
+    "--exp-name",
+    "gr1_left_hw1p5_arm1",
+    "--overwrite",
+    "--fsdp-devices",
+    "2",
+    "--batch-size",
+    "128",
+    "--checkpoint-base-dir",
+    "/llm_jzm/mt/openpi/checkpoints",
+    "--model.arm-loss-weight",
+    "1.0",
+    "--model.hand-loss-weight",
+    "1.5",
+    "--model.pad-loss-weight",
+    "0.0"
+  ],
+  "program": "/llm_jzm/mt/openpi/scripts/train.py",
+  "codePath": "openpi/scripts/train.py",
+  "git": {
+    "remote": "git@github.com:TH-666/mt.git"
+  },
+  "email": "yk2742507902@gmail.com",
+  "root": "/llm_jzm/mt/openpi",
+  "host": "pm-364c0001",
+  "executable": "/llm_jzm/mt/openpi/.venv/bin/python3",
+  "codePathLocal": "scripts/train.py",
+  "cpu_count": 64,
+  "cpu_count_logical": 128,
+  "gpu": "NVIDIA A800-SXM4-80GB",
+  "gpu_count": 8,
+  "disk": {
+    "/": {
+      "total": "458988978176",
+      "used": "455158833152"
+    }
+  },
+  "memory": {
+    "total": "1081270050816"
+  },
+  "cpu": {
+    "count": 64,
+    "countLogical": 128
+  },
+  "gpu_nvidia": [
+    {
+      "name": "NVIDIA A800-SXM4-80GB",
+      "memoryTotal": "85899345920",
+      "cudaCores": 6912,
+      "architecture": "Ampere"
+    },
+    {
+      "name": "NVIDIA A800-SXM4-80GB",
+      "memoryTotal": "85899345920",
+      "cudaCores": 6912,
+      "architecture": "Ampere"
+    },
+    {
+      "name": "NVIDIA A800-SXM4-80GB",
+      "memoryTotal": "85899345920",
+      "cudaCores": 6912,
+      "architecture": "Ampere"
+    },
+    {
+      "name": "NVIDIA A800-SXM4-80GB",
+      "memoryTotal": "85899345920",
+      "cudaCores": 6912,
+      "architecture": "Ampere"
+    },
+    {
+      "name": "NVIDIA A800-SXM4-80GB",
+      "memoryTotal": "85899345920",
+      "cudaCores": 6912,
+      "architecture": "Ampere"
+    },
+    {
+      "name": "NVIDIA A800-SXM4-80GB",
+      "memoryTotal": "85899345920",
+      "cudaCores": 6912,
+      "architecture": "Ampere"
+    },
+    {
+      "name": "NVIDIA A800-SXM4-80GB",
+      "memoryTotal": "85899345920",
+      "cudaCores": 6912,
+      "architecture": "Ampere"
+    },
+    {
+      "name": "NVIDIA A800-SXM4-80GB",
+      "memoryTotal": "85899345920",
+      "cudaCores": 6912,
+      "architecture": "Ampere"
+    }
+  ],
+  "cudaVersion": "12.4"
+}

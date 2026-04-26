@@ -1,0 +1,7 @@
+{"time":"2026-02-16T19:42:53.891284489+08:00","level":"INFO","msg":"stream: starting","core version":"0.19.11","symlink path":"/llm_jzm/mt/openpi/wandb/run-20260216_194253-gmaoxlu8/logs/debug-core.log"}
+{"time":"2026-02-16T19:42:55.294843536+08:00","level":"INFO","msg":"created new stream","id":"gmaoxlu8"}
+{"time":"2026-02-16T19:42:55.294902197+08:00","level":"INFO","msg":"stream: started","id":"gmaoxlu8"}
+{"time":"2026-02-16T19:42:55.294923756+08:00","level":"INFO","msg":"writer: Do: started","stream_id":"gmaoxlu8"}
+{"time":"2026-02-16T19:42:55.294949353+08:00","level":"INFO","msg":"handler: started","stream_id":"gmaoxlu8"}
+{"time":"2026-02-16T19:42:55.294961591+08:00","level":"INFO","msg":"sender: started","stream_id":"gmaoxlu8"}
+{"time":"2026-02-16T19:42:55.869209253+08:00","level":"INFO","msg":"Starting system monitor"}

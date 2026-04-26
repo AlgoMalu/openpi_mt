@@ -1,0 +1,47 @@
+{"time":"2026-02-26T14:50:51.621387031+08:00","level":"INFO","msg":"stream: starting","core version":"0.19.11","symlink path":"/llm_jzm/mt/openpi/wandb/run-20260226_145051-qcom9ptc/logs/debug-core.log"}
+{"time":"2026-02-26T14:50:52.982429252+08:00","level":"INFO","msg":"created new stream","id":"qcom9ptc"}
+{"time":"2026-02-26T14:50:52.98249165+08:00","level":"INFO","msg":"stream: started","id":"qcom9ptc"}
+{"time":"2026-02-26T14:50:52.982525637+08:00","level":"INFO","msg":"writer: Do: started","stream_id":"qcom9ptc"}
+{"time":"2026-02-26T14:50:52.982575492+08:00","level":"INFO","msg":"handler: started","stream_id":"qcom9ptc"}
+{"time":"2026-02-26T14:50:52.982529018+08:00","level":"INFO","msg":"sender: started","stream_id":"qcom9ptc"}
+{"time":"2026-02-26T14:50:54.148173072+08:00","level":"INFO","msg":"Starting system monitor"}
+{"time":"2026-02-26T14:58:18.785370291+08:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/files/cvlab-ai/openpi/qcom9ptc/file_stream\": read tcp 10.0.0.245:44898->35.186.228.49:443: read: connection reset by peer"}
+{"time":"2026-02-26T14:59:58.787753471+08:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/files/cvlab-ai/openpi/qcom9ptc/file_stream\": unexpected EOF"}
+{"time":"2026-02-26T15:08:39.310980874+08:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/graphql\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"}
+{"time":"2026-02-26T15:19:33.160767389+08:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/files/cvlab-ai/openpi/qcom9ptc/file_stream\": unexpected EOF"}
+{"time":"2026-02-26T15:19:55.392653996+08:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/files/cvlab-ai/openpi/qcom9ptc/file_stream\": unexpected EOF"}
+{"time":"2026-02-26T15:20:14.972245712+08:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/files/cvlab-ai/openpi/qcom9ptc/file_stream\": unexpected EOF"}
+{"time":"2026-02-26T15:32:36.185860464+08:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/files/cvlab-ai/openpi/qcom9ptc/file_stream\": unexpected EOF"}
+{"time":"2026-02-26T15:34:51.222016943+08:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/files/cvlab-ai/openpi/qcom9ptc/file_stream\": unexpected EOF"}
+{"time":"2026-02-26T15:35:12.545838194+08:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/files/cvlab-ai/openpi/qcom9ptc/file_stream\": unexpected EOF"}
+{"time":"2026-02-26T15:46:35.998422023+08:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/files/cvlab-ai/openpi/qcom9ptc/file_stream\": read tcp 10.0.0.245:58590->35.186.228.49:443: read: connection reset by peer"}
+{"time":"2026-02-26T15:46:55.714623043+08:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/files/cvlab-ai/openpi/qcom9ptc/file_stream\": unexpected EOF"}
+{"time":"2026-02-26T15:47:20.351607334+08:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/files/cvlab-ai/openpi/qcom9ptc/file_stream\": unexpected EOF"}
+{"time":"2026-02-26T15:55:01.123397448+08:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/files/cvlab-ai/openpi/qcom9ptc/file_stream\": dial tcp 35.186.228.49:443: connect: connection timed out"}
+{"time":"2026-02-26T15:58:40.259309932+08:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/files/cvlab-ai/openpi/qcom9ptc/file_stream\": dial tcp 35.186.228.49:443: connect: connection timed out"}
+{"time":"2026-02-26T16:09:29.729739658+08:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/files/cvlab-ai/openpi/qcom9ptc/file_stream\": unexpected EOF"}
+{"time":"2026-02-26T16:43:33.379532007+08:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/files/cvlab-ai/openpi/qcom9ptc/file_stream\": dial tcp 35.186.228.49:443: connect: connection timed out"}
+{"time":"2026-02-26T16:49:58.403398623+08:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/files/cvlab-ai/openpi/qcom9ptc/file_stream\": dial tcp 35.186.228.49:443: connect: connection timed out"}
+{"time":"2026-02-26T17:26:31.81547894+08:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/files/cvlab-ai/openpi/qcom9ptc/file_stream\": dial tcp 35.186.228.49:443: connect: connection timed out"}
+{"time":"2026-02-26T17:51:16.611410888+08:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/files/cvlab-ai/openpi/qcom9ptc/file_stream\": dial tcp 35.186.228.49:443: connect: connection timed out"}
+{"time":"2026-02-26T17:52:39.438850603+08:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/graphql\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"}
+{"time":"2026-02-26T17:57:39.587406054+08:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/files/cvlab-ai/openpi/qcom9ptc/file_stream\": dial tcp 35.186.228.49:443: connect: connection timed out"}
+{"time":"2026-02-26T18:15:30.691423286+08:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/files/cvlab-ai/openpi/qcom9ptc/file_stream\": dial tcp 35.186.228.49:443: connect: connection timed out"}
+{"time":"2026-02-26T19:43:49.716823923+08:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/files/cvlab-ai/openpi/qcom9ptc/file_stream\": unexpected EOF"}
+{"time":"2026-02-26T19:53:02.34626429+08:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/files/cvlab-ai/openpi/qcom9ptc/file_stream\": read tcp 10.0.0.245:58402->35.186.228.49:443: read: connection reset by peer"}
+{"time":"2026-02-26T20:09:25.338477351+08:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/files/cvlab-ai/openpi/qcom9ptc/file_stream\": unexpected EOF"}
+{"time":"2026-02-26T20:19:15.200929978+08:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/files/cvlab-ai/openpi/qcom9ptc/file_stream\": read tcp 10.0.0.245:38074->35.186.228.49:443: read: connection reset by peer"}
+{"time":"2026-02-26T22:13:31.181699572+08:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/files/cvlab-ai/openpi/qcom9ptc/file_stream\": unexpected EOF"}
+{"time":"2026-02-26T22:28:30.467499091+08:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/files/cvlab-ai/openpi/qcom9ptc/file_stream\": dial tcp 35.186.228.49:443: connect: connection timed out"}
+{"time":"2026-02-26T23:04:51.588764669+08:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/files/cvlab-ai/openpi/qcom9ptc/file_stream\": dial tcp 35.186.228.49:443: connect: connection timed out"}
+{"time":"2026-02-26T23:23:19.555445207+08:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/files/cvlab-ai/openpi/qcom9ptc/file_stream\": dial tcp 35.186.228.49:443: connect: connection timed out"}
+{"time":"2026-02-26T23:32:20.227430674+08:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/files/cvlab-ai/openpi/qcom9ptc/file_stream\": dial tcp 35.186.228.49:443: connect: connection timed out"}
+{"time":"2026-02-26T23:38:45.251381917+08:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/files/cvlab-ai/openpi/qcom9ptc/file_stream\": dial tcp 35.186.228.49:443: connect: connection timed out"}
+{"time":"2026-02-26T23:57:09.936100575+08:00","level":"INFO","msg":"stream: closing","id":"qcom9ptc"}
+{"time":"2026-02-26T23:57:09.93619619+08:00","level":"INFO","msg":"Stopping system monitor"}
+{"time":"2026-02-26T23:57:09.936320273+08:00","level":"INFO","msg":"Stopped system monitor"}
+{"time":"2026-02-26T23:57:19.147227001+08:00","level":"INFO","msg":"fileTransfer: Close: file transfer manager closed"}
+{"time":"2026-02-26T23:57:21.41310602+08:00","level":"INFO","msg":"handler: closed","stream_id":"qcom9ptc"}
+{"time":"2026-02-26T23:57:21.413196849+08:00","level":"INFO","msg":"sender: closed","stream_id":"qcom9ptc"}
+{"time":"2026-02-26T23:57:21.413181648+08:00","level":"INFO","msg":"writer: Close: closed","stream_id":"qcom9ptc"}
+{"time":"2026-02-26T23:57:21.413370413+08:00","level":"INFO","msg":"stream: closed","id":"qcom9ptc"}

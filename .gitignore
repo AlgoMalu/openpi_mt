@@ -1,0 +1,9 @@
+.venv/
+checkpoints/
+*.so
+*.bin
+*.safetensors
+*.pt
+*.ckpt
+__pycache__/
+*.pyc

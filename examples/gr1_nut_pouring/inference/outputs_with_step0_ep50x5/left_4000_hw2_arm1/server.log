@@ -1,0 +1,22 @@
+warning: The `tool.uv.dev-dependencies` field (used in `packages/openpi-client/pyproject.toml`) is deprecated and will be removed in a future release; use `dependency-groups.dev` instead
+/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/transformers/utils/hub.py:111: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+INFO:root:Loading model...
+INFO:2026-02-17 16:41:08,550:jax._src.xla_bridge:925: Unable to initialize backend 'rocm': module 'jaxlib.xla_extension' has no attribute 'GpuAllocatorConfig'
+INFO:jax._src.xla_bridge:Unable to initialize backend 'rocm': module 'jaxlib.xla_extension' has no attribute 'GpuAllocatorConfig'
+INFO:2026-02-17 16:41:08,551:jax._src.xla_bridge:925: Unable to initialize backend 'tpu': INTERNAL: Failed to open libtpu.so: libtpu.so: cannot open shared object file: No such file or directory
+INFO:jax._src.xla_bridge:Unable to initialize backend 'tpu': INTERNAL: Failed to open libtpu.so: libtpu.so: cannot open shared object file: No such file or directory
+INFO:absl:orbax-checkpoint version: 0.11.13
+INFO:absl:Created BasePyTreeCheckpointHandler: use_ocdbt=True, use_zarr3=False, pytree_metadata_options=PyTreeMetadataOptions(support_rich_types=False), array_metadata_store=<orbax.checkpoint._src.metadata.array_metadata_store.Store object at 0x7f4618ef93d0>
+INFO:absl:Restoring checkpoint from /llm_jzm/mt/openpi/checkpoints/pi05_gr1_nut_pouring_left/gr1_left_hw2_arm1/4000/params.
+INFO:absl:[thread=MainThread] Failed to get flag value for EXPERIMENTAL_ORBAX_USE_DISTRIBUTED_PROCESS_ID.
+INFO:absl:[process=0] /jax/checkpoint/read/bytes_per_sec: 1.2 GiB/s (total bytes: 6.2 GiB) (time elapsed: 5 seconds) (per-host)
+INFO:absl:Finished restoring checkpoint in 5.26 seconds from /llm_jzm/mt/openpi/checkpoints/pi05_gr1_nut_pouring_left/gr1_left_hw2_arm1/4000/params.
+INFO:root:Loaded norm stats from /llm_jzm/mt/openpi/assets/pi05_gr1_nut_pouring_left/gr1_nut_pouring_left
+INFO:root:Loaded norm stats from /llm_jzm/mt/openpi/checkpoints/pi05_gr1_nut_pouring_left/gr1_left_hw2_arm1/4000/assets/gr1_nut_pouring_left
+INFO:root:Creating server (host: pm-364c0001, ip: 127.0.0.1)
+INFO:websockets.server:server listening on 0.0.0.0:8030
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 57770) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 57772) opened

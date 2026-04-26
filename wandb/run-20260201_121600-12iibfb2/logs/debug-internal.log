@@ -1,0 +1,16 @@
+{"time":"2026-02-01T12:16:00.982917108+08:00","level":"INFO","msg":"stream: starting","core version":"0.19.11","symlink path":"/llm_jzm/mt/openpi/wandb/run-20260201_121600-12iibfb2/logs/debug-core.log"}
+{"time":"2026-02-01T12:16:02.288144772+08:00","level":"INFO","msg":"created new stream","id":"12iibfb2"}
+{"time":"2026-02-01T12:16:02.288237974+08:00","level":"INFO","msg":"stream: started","id":"12iibfb2"}
+{"time":"2026-02-01T12:16:02.288265101+08:00","level":"INFO","msg":"writer: Do: started","stream_id":"12iibfb2"}
+{"time":"2026-02-01T12:16:02.288301337+08:00","level":"INFO","msg":"handler: started","stream_id":"12iibfb2"}
+{"time":"2026-02-01T12:16:02.288303113+08:00","level":"INFO","msg":"sender: started","stream_id":"12iibfb2"}
+{"time":"2026-02-01T12:16:02.885269048+08:00","level":"INFO","msg":"Starting system monitor"}
+{"time":"2026-02-01T12:42:00.212566181+08:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/files/fth163lernen-technical-university-of-munich/openpi/12iibfb2/file_stream\": dial tcp 35.186.228.49:443: connect: connection timed out"}
+{"time":"2026-02-01T12:57:17.077217128+08:00","level":"INFO","msg":"stream: closing","id":"12iibfb2"}
+{"time":"2026-02-01T12:57:17.077292095+08:00","level":"INFO","msg":"Stopping system monitor"}
+{"time":"2026-02-01T12:57:17.077337728+08:00","level":"INFO","msg":"Stopped system monitor"}
+{"time":"2026-02-01T12:57:18.914219775+08:00","level":"INFO","msg":"fileTransfer: Close: file transfer manager closed"}
+{"time":"2026-02-01T12:57:21.329527669+08:00","level":"INFO","msg":"handler: closed","stream_id":"12iibfb2"}
+{"time":"2026-02-01T12:57:21.329585026+08:00","level":"INFO","msg":"writer: Close: closed","stream_id":"12iibfb2"}
+{"time":"2026-02-01T12:57:21.329614924+08:00","level":"INFO","msg":"sender: closed","stream_id":"12iibfb2"}
+{"time":"2026-02-01T12:57:21.329702563+08:00","level":"INFO","msg":"stream: closed","id":"12iibfb2"}

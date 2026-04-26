@@ -1,0 +1,15 @@
+{"time":"2026-01-28T11:35:10.48547143+08:00","level":"INFO","msg":"stream: starting","core version":"0.19.11","symlink path":"/llm_jzm/mt/openpi/wandb/run-20260128_113510-clps3hx2/logs/debug-core.log"}
+{"time":"2026-01-28T11:35:11.814151043+08:00","level":"INFO","msg":"created new stream","id":"clps3hx2"}
+{"time":"2026-01-28T11:35:11.81421953+08:00","level":"INFO","msg":"stream: started","id":"clps3hx2"}
+{"time":"2026-01-28T11:35:11.815340008+08:00","level":"INFO","msg":"sender: started","stream_id":"clps3hx2"}
+{"time":"2026-01-28T11:35:11.815417663+08:00","level":"INFO","msg":"handler: started","stream_id":"clps3hx2"}
+{"time":"2026-01-28T11:35:11.815416228+08:00","level":"INFO","msg":"writer: Do: started","stream_id":"clps3hx2"}
+{"time":"2026-01-28T11:35:12.449952079+08:00","level":"INFO","msg":"Starting system monitor"}
+{"time":"2026-01-28T11:39:50.235529309+08:00","level":"INFO","msg":"stream: closing","id":"clps3hx2"}
+{"time":"2026-01-28T11:39:50.235566263+08:00","level":"INFO","msg":"Stopping system monitor"}
+{"time":"2026-01-28T11:39:50.235717784+08:00","level":"INFO","msg":"Stopped system monitor"}
+{"time":"2026-01-28T11:39:51.460566448+08:00","level":"INFO","msg":"fileTransfer: Close: file transfer manager closed"}
+{"time":"2026-01-28T11:39:52.597588723+08:00","level":"INFO","msg":"handler: closed","stream_id":"clps3hx2"}
+{"time":"2026-01-28T11:39:52.597647946+08:00","level":"INFO","msg":"writer: Close: closed","stream_id":"clps3hx2"}
+{"time":"2026-01-28T11:39:52.597757569+08:00","level":"INFO","msg":"sender: closed","stream_id":"clps3hx2"}
+{"time":"2026-01-28T11:39:52.597769319+08:00","level":"INFO","msg":"stream: closed","id":"clps3hx2"}

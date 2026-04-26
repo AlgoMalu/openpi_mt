@@ -1,0 +1,79 @@
+11:49:59.914 [I] Loaded norm stats from /llm_jzm/mt/openpi/assets/pi05_gr1_nut_pouring_left/gr1_nut_pouring_left (583043:config.py:197)
+11:49:59.916 [I] data_config: DataConfig(repo_id='/llm_jzm/mt/data/gr1_nut_pouring_left_lerobot_train', asset_id='gr1_nut_pouring_left', norm_stats={'state': NormStats(mean=array([-0.73879892,  0.2806775 , -0.37774423, -0.96508253, -0.41325697,
+       -0.02300753,  0.06858228, -0.96087265, -0.94142795, -0.95095849,
+       -0.84448743, -1.48823869,  0.93702549]), std=array([0.490181  , 0.26696685, 0.43302011, 0.38007191, 0.45841587,
+       0.20176817, 0.2425404 , 0.6616233 , 0.65095603, 0.65820193,
+       0.58551574, 0.29388732, 0.22062925]), q01=array([-1.70148216, -0.02627312, -1.34231   , -1.75072178, -1.40646674,
+       -0.46064069, -0.34091779, -1.56588024, -1.5575486 , -1.56549968,
+       -1.47598827, -1.72874857,  0.52948198]), q99=array([ 1.29632707e-01,  9.25357241e-01,  1.09494494e-01, -9.78510951e-02,
+        4.38684385e-01,  4.89052679e-01,  6.08353020e-01,  4.75458130e-04,
+        3.41696693e-04,  5.57241932e-04,  9.67817182e-04, -7.25896575e-01,
+        1.17120438e+00])), 'actions': NormStats(mean=array([-0.75500304,  0.30133635, -0.38783783, -0.9525016 , -0.41191867,
+       -0.01851533,  0.08207746, -1.02778327, -1.02213776, -1.021137  ,
+       -0.97942632, -1.48403573,  0.9946062 ]), std=array([0.47487298, 0.2745263 , 0.43114731, 0.36861864, 0.46290427,
+       0.20555095, 0.25248525, 0.70607495, 0.7068823 , 0.70549256,
+       0.68455571, 0.32273951, 0.24939942]), q01=array([-1.70160049, -0.02617516, -1.34272152, -1.75016605, -1.40592408,
+       -0.46001895, -0.34239391, -1.57099986, -1.57099986, -1.57099986,
+       -1.57099974, -1.74099743,  0.60169244]), q99=array([ 1.29332205e-01,  9.29756537e-01,  1.10183038e-01, -9.66533362e-02,
+        4.42523433e-01,  4.88047200e-01,  6.08917561e-01,  6.85600075e-04,
+        6.85600075e-04,  6.85600075e-04,  6.85600099e-04, -7.12982804e-01,
+        1.22087552e+00]))}, repack_transforms=Group(inputs=[RepackTransform(structure={'observation/image': 'observation.images.ego_view', 'observation/state': 'observation.state', 'actions': 'action', 'prompt': 'prompt'})], outputs=()), data_transforms=Group(inputs=[Gr1Inputs(model_type=<ModelType.PI05: 'pi05'>)], outputs=[Gr1Outputs(action_dim=13)]), model_transforms=Group(inputs=[InjectDefaultPrompt(prompt=None), ResizeImages(height=224, width=224), TokenizePrompt(tokenizer=<openpi.models.tokenizer.PaligemmaTokenizer object at 0x7f672bbf22d0>, discrete_state_input=False), PadStatesAndActions(model_action_dim=32)], outputs=()), use_quantile_norm=True, action_sequence_keys=('action',), prompt_from_task=True, rlds_data_dir=None, action_space=None, filter_dict_path=None) (583043:data_loader.py:288)
+11:49:59.917 [W]
+The dataset you requested (/llm_jzm/mt/data/gr1_nut_pouring_left_lerobot_train) is in 2.0 format.
+While current version of LeRobot is backward-compatible with it, the version of your dataset still uses global
+stats instead of per-episode stats. Update your dataset stats to the new format using this command:
+```
+python lerobot/common/datasets/v21/convert_dataset_v20_to_v21.py --repo-id=/llm_jzm/mt/data/gr1_nut_pouring_left_lerobot_train
+```
+
+If you encounter a problem, contact LeRobot maintainers on [Discord](https://discord.com/invite/s3KuuzsPFb)
+or open an [issue on GitHub](https://github.com/huggingface/lerobot/issues/new/choose).
+ (583043:utils.py:303)
+Resolving data files: 100%|███████████████████████████████████████████████████████████████████████████████████████████| 1000/1000 [00:00<00:00, 179604.50it/s]
+11:50:03.797 [I] local_batch_size: 128                                                            (583043:data_loader.py:369)
+Traceback (most recent call last):
+  File "/llm_jzm/mt/openpi/scripts/train.py", line 280, in <module>
+    main(_config.cli())
+  File "/llm_jzm/mt/openpi/scripts/train.py", line 226, in main
+    batch = next(data_iter)
+            ^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/openpi/src/openpi/training/data_loader.py", line 584, in __iter__
+    for batch in self._data_loader:
+  File "/llm_jzm/mt/openpi/src/openpi/training/data_loader.py", line 500, in __iter__
+    data_iter = iter(self._data_loader)
+                ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/torch/utils/data/dataloader.py", line 488, in __iter__
+    self._iterator = self._get_iterator()
+                     ^^^^^^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/torch/utils/data/dataloader.py", line 424, in _get_iterator
+    return _MultiProcessingDataLoaderIter(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/torch/utils/data/dataloader.py", line 1171, in __init__
+    w.start()
+  File "/llm_jzm/mt/conda_envs/pi0/lib/python3.11/multiprocessing/process.py", line 121, in start
+    self._popen = self._Popen(self)
+                  ^^^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/conda_envs/pi0/lib/python3.11/multiprocessing/context.py", line 288, in _Popen
+    return Popen(process_obj)
+           ^^^^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/conda_envs/pi0/lib/python3.11/multiprocessing/popen_spawn_posix.py", line 32, in __init__
+    super().__init__(process_obj)
+  File "/llm_jzm/mt/conda_envs/pi0/lib/python3.11/multiprocessing/popen_fork.py", line 19, in __init__
+    self._launch(process_obj)
+  File "/llm_jzm/mt/conda_envs/pi0/lib/python3.11/multiprocessing/popen_spawn_posix.py", line 62, in _launch
+    f.write(fp.getbuffer())
+KeyboardInterrupt
+Exception ignored in atexit callback: <function _start_and_connect_service.<locals>.teardown_atexit at 0x7f672b6f5620>
+Traceback (most recent call last):
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/wandb/sdk/lib/service_connection.py", line 94, in teardown_atexit
+    conn.teardown(hooks.exit_code)
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/wandb/sdk/lib/service_connection.py", line 226, in teardown
+    self._router.join()
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/wandb/sdk/interface/router.py", line 75, in join
+    self._thread.join()
+  File "/llm_jzm/mt/conda_envs/pi0/lib/python3.11/threading.py", line 1119, in join
+    self._wait_for_tstate_lock()
+  File "/llm_jzm/mt/conda_envs/pi0/lib/python3.11/threading.py", line 1139, in _wait_for_tstate_lock
+    if lock.acquire(block, timeout):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt:

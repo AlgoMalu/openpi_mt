@@ -1,0 +1,63 @@
+# === 新增建议锁定的版本 ===
+
+# Diffusers 生态（和 lerobot 强耦合）
+diffusers==0.35.2            # lerobot>=0.4.1 需要 <0.36.0；0.35.2 最稳定
+rerun-sdk==0.26.2            # lerobot 指定 >=0.24.0,<0.27.0
+opencv-python-headless==4.10.0.84  # 避免 pip 来回选 4.9~4.12.0
+treescope==0.1.9             # openpi 实测兼容版；0.1.10 可行但部分环境有语法警告
+tyro==0.9.35                 # openpi 指定 >=0.9.5，最新0.9.35测试稳定
+equinox==0.13.1              # openpi 直接要求 >=0.11.8，这版已验证可过
+ml-collections==1.0.0        # openpi 精确依赖
+numpydantic==1.7.0           # openpi 精确依赖
+rich==14.2.0                 # openpi 精确依赖
+polars==1.35.1               # openpi 精确依赖
+sentencepiece==0.2.1         # openpi 精确依赖
+tqdm-loggable==0.2           # openpi 精确依赖
+dm-env==1.6                  # dm-control 的底层依赖之一
+glfw==2.10.0                 # dm-control 可视化窗口依赖
+lxml==6.0.2                  # dm-control XML解析依赖
+labmaze==1.0.6               # dm-control 环境构造依赖
+pyopengl==3.1.10             # mujoco 渲染依赖
+pyparsing==3.2.5             # 兼容 gym/dm-control
+
+# === 原 constraints 继续保留 ===
+mujoco==3.2.6
+dm-control==1.0.25
+ml-dtypes==0.4.1
+tensorstore==0.1.74
+gymnasium==1.2.1
+
+# Hugging Face 生态
+transformers==4.53.2
+accelerate==1.10.0
+datasets==4.1.1
+huggingface-hub==0.35.0
+tokenizers==0.21.0
+safetensors==0.4.5
+
+# JAX / Flax / Orbax 生态
+jax==0.5.3
+flax==0.10.2
+orbax-checkpoint==0.11.13
+jaxlib==0.5.3
+
+# 科学计算核心
+numpy==1.26.4
+scipy==1.13.1
+pandas==2.2.3
+
+# 可视化与图像
+matplotlib==3.10.0
+opencv-python==4.10.0.84
+pillow==11.0.0
+imageio==2.36.1
+
+# 其他常见依赖冲突
+filelock==3.16.1
+protobuf==4.25.3
+grpcio==1.66.2
+packaging==24.2
+setuptools==72.1.0
+augmax==0.3.4
+lerobot==0.4.1
+einops==0.8.0

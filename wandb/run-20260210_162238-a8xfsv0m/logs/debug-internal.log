@@ -1,0 +1,15 @@
+{"time":"2026-02-10T16:22:38.686663987+08:00","level":"INFO","msg":"stream: starting","core version":"0.19.11","symlink path":"/llm_jzm/mt/openpi/wandb/run-20260210_162238-a8xfsv0m/logs/debug-core.log"}
+{"time":"2026-02-10T16:22:44.857535232+08:00","level":"INFO","msg":"created new stream","id":"a8xfsv0m"}
+{"time":"2026-02-10T16:22:44.857594757+08:00","level":"INFO","msg":"stream: started","id":"a8xfsv0m"}
+{"time":"2026-02-10T16:22:44.857621758+08:00","level":"INFO","msg":"writer: Do: started","stream_id":"a8xfsv0m"}
+{"time":"2026-02-10T16:22:44.857636687+08:00","level":"INFO","msg":"handler: started","stream_id":"a8xfsv0m"}
+{"time":"2026-02-10T16:22:44.857671624+08:00","level":"INFO","msg":"sender: started","stream_id":"a8xfsv0m"}
+{"time":"2026-02-10T16:22:45.517568046+08:00","level":"INFO","msg":"Starting system monitor"}
+{"time":"2026-02-10T16:22:46.700821666+08:00","level":"INFO","msg":"stream: closing","id":"a8xfsv0m"}
+{"time":"2026-02-10T16:22:46.700894698+08:00","level":"INFO","msg":"Stopping system monitor"}
+{"time":"2026-02-10T16:22:46.700929936+08:00","level":"INFO","msg":"Stopped system monitor"}
+{"time":"2026-02-10T16:22:48.401477872+08:00","level":"INFO","msg":"fileTransfer: Close: file transfer manager closed"}
+{"time":"2026-02-10T16:22:50.306756481+08:00","level":"INFO","msg":"handler: closed","stream_id":"a8xfsv0m"}
+{"time":"2026-02-10T16:22:50.306863704+08:00","level":"INFO","msg":"sender: closed","stream_id":"a8xfsv0m"}
+{"time":"2026-02-10T16:22:50.306836285+08:00","level":"INFO","msg":"writer: Close: closed","stream_id":"a8xfsv0m"}
+{"time":"2026-02-10T16:22:50.306993668+08:00","level":"INFO","msg":"stream: closed","id":"a8xfsv0m"}

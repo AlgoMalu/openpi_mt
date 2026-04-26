@@ -1,0 +1,51 @@
+warning: The `tool.uv.dev-dependencies` field (used in `packages/openpi-client/pyproject.toml`) is deprecated and will be removed in a future release; use `dependency-groups.dev` instead
+/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/transformers/utils/hub.py:111: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+INFO:root:Loading model...
+INFO:2026-02-11 15:42:07,296:jax._src.xla_bridge:925: Unable to initialize backend 'rocm': module 'jaxlib.xla_extension' has no attribute 'GpuAllocatorConfig'
+INFO:jax._src.xla_bridge:Unable to initialize backend 'rocm': module 'jaxlib.xla_extension' has no attribute 'GpuAllocatorConfig'
+INFO:2026-02-11 15:42:07,297:jax._src.xla_bridge:925: Unable to initialize backend 'tpu': INTERNAL: Failed to open libtpu.so: libtpu.so: cannot open shared object file: No such file or directory
+INFO:jax._src.xla_bridge:Unable to initialize backend 'tpu': INTERNAL: Failed to open libtpu.so: libtpu.so: cannot open shared object file: No such file or directory
+INFO:absl:orbax-checkpoint version: 0.11.13
+INFO:absl:Created BasePyTreeCheckpointHandler: use_ocdbt=True, use_zarr3=False, pytree_metadata_options=PyTreeMetadataOptions(support_rich_types=False), array_metadata_store=<orbax.checkpoint._src.metadata.array_metadata_store.Store object at 0x7fda42974650>
+INFO:absl:Restoring checkpoint from /llm_jzm/mt/models/openpi-assets/checkpoints/pi05_libero/params.
+INFO:absl:[thread=MainThread] Failed to get flag value for EXPERIMENTAL_ORBAX_USE_DISTRIBUTED_PROCESS_ID.
+INFO:absl:[process=0] /jax/checkpoint/read/bytes_per_sec: 1.2 GiB/s (total bytes: 6.2 GiB) (time elapsed: 5 seconds) (per-host)
+INFO:absl:Finished restoring checkpoint in 5.17 seconds from /llm_jzm/mt/models/openpi-assets/checkpoints/pi05_libero/params.
+INFO:root:Norm stats not found in /llm_jzm/mt/openpi/assets/pi05_libero/physical-intelligence/libero, skipping.
+INFO:root:Loaded norm stats from /llm_jzm/mt/models/openpi-assets/checkpoints/pi05_libero/assets/physical-intelligence/libero
+INFO:root:Creating server (host: pm-364c0001, ip: 127.0.0.1)
+INFO:websockets.server:server listening on 0.0.0.0:8000
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 55636) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 55646) opened
+ERROR:websockets.server:connection handler failed
+Traceback (most recent call last):
+  File "/llm_jzm/mt/openpi/.venv/lib/python3.11/site-packages/websockets/asyncio/server.py", line 376, in conn_handler
+    await self.handler(connection)
+  File "/llm_jzm/mt/openpi/src/openpi/serving/websocket_policy_server.py", line 61, in _handler
+    action = self._policy.infer(obs)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/openpi/src/openpi/policies/policy.py", line 71, in infer
+    inputs = self._input_transform(inputs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/openpi/src/openpi/transforms.py", line 70, in __call__
+    data = transform(data)
+           ^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/openpi/src/openpi/transforms.py", line 130, in __call__
+    return apply_tree(
+           ^^^^^^^^^^^
+  File "/llm_jzm/mt/openpi/src/openpi/transforms.py", line 420, in apply_tree
+    return unflatten_dict({k: transform(k, v) for k, v in tree.items()})
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/openpi/src/openpi/transforms.py", line 420, in <dictcomp>
+    return unflatten_dict({k: transform(k, v) for k, v in tree.items()})
+                              ^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/openpi/src/openpi/transforms.py", line 412, in transform
+    return fn(v, selector[k])
+           ^^^^^^^^^^^^^^^^^^
+  File "/llm_jzm/mt/openpi/src/openpi/transforms.py", line 145, in _normalize_quantile
+    return (x - q01) / (q99 - q01 + 1e-6) * 2.0 - 1.0
+            ~~^~~~~
+ValueError: operands could not be broadcast together with shapes (13,) (8,) 

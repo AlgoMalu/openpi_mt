@@ -1,0 +1,84 @@
+{
+  "jobs": [
+    {
+      "name": "left",
+      "policy_config": "pi05_gr1_nut_pouring_left",
+      "checkpoint_dir": "/llm_jzm/mt/openpi/checkpoints/pi05_gr1_nut_pouring_left/gr1_left_lag2_hw3_arm1/1000",
+      "dataset_dir": "/llm_jzm/mt/data/gr1_nut_pouring_left_lerobot_test",
+      "out_dir": "/llm_jzm/mt/openpi/examples/gr1_nut_pouring/inference/outputs_lag2/left_1000",
+      "selection_json": "/llm_jzm/mt/openpi/examples/gr1_nut_pouring/inference/outputs_lag2/selection_left_seed123.json"
+    },
+    {
+      "name": "left",
+      "policy_config": "pi05_gr1_nut_pouring_left",
+      "checkpoint_dir": "/llm_jzm/mt/openpi/checkpoints/pi05_gr1_nut_pouring_left/gr1_left_lag2_hw3_arm1/2000",
+      "dataset_dir": "/llm_jzm/mt/data/gr1_nut_pouring_left_lerobot_test",
+      "out_dir": "/llm_jzm/mt/openpi/examples/gr1_nut_pouring/inference/outputs_lag2/left_2000",
+      "selection_json": "/llm_jzm/mt/openpi/examples/gr1_nut_pouring/inference/outputs_lag2/selection_left_seed123.json"
+    },
+    {
+      "name": "left",
+      "policy_config": "pi05_gr1_nut_pouring_left",
+      "checkpoint_dir": "/llm_jzm/mt/openpi/checkpoints/pi05_gr1_nut_pouring_left/gr1_left_lag2_hw3_arm1/3000",
+      "dataset_dir": "/llm_jzm/mt/data/gr1_nut_pouring_left_lerobot_test",
+      "out_dir": "/llm_jzm/mt/openpi/examples/gr1_nut_pouring/inference/outputs_lag2/left_3000",
+      "selection_json": "/llm_jzm/mt/openpi/examples/gr1_nut_pouring/inference/outputs_lag2/selection_left_seed123.json"
+    },
+    {
+      "name": "left",
+      "policy_config": "pi05_gr1_nut_pouring_left",
+      "checkpoint_dir": "/llm_jzm/mt/openpi/checkpoints/pi05_gr1_nut_pouring_left/gr1_left_lag2_hw3_arm1/4000",
+      "dataset_dir": "/llm_jzm/mt/data/gr1_nut_pouring_left_lerobot_test",
+      "out_dir": "/llm_jzm/mt/openpi/examples/gr1_nut_pouring/inference/outputs_lag2/left_4000",
+      "selection_json": "/llm_jzm/mt/openpi/examples/gr1_nut_pouring/inference/outputs_lag2/selection_left_seed123.json"
+    },
+    {
+      "name": "right",
+      "policy_config": "pi05_gr1_nut_pouring_right",
+      "checkpoint_dir": "/llm_jzm/mt/openpi/checkpoints/pi05_gr1_nut_pouring_right/gr1_right_full_2gpu_02_01_final_step/0",
+      "dataset_dir": "/llm_jzm/mt/data/gr1_nut_pouring_right_lerobot_test",
+      "out_dir": "/llm_jzm/mt/openpi/examples/gr1_nut_pouring/inference/outputs_lag2/right_0",
+      "selection_json": "/llm_jzm/mt/openpi/examples/gr1_nut_pouring/inference/outputs_lag2/selection_right_seed123.json"
+    },
+    {
+      "name": "right",
+      "policy_config": "pi05_gr1_nut_pouring_right",
+      "checkpoint_dir": "/llm_jzm/mt/openpi/checkpoints/pi05_gr1_nut_pouring_right/gr1_right_full_2gpu_02_01_final_step/1000",
+      "dataset_dir": "/llm_jzm/mt/data/gr1_nut_pouring_right_lerobot_test",
+      "out_dir": "/llm_jzm/mt/openpi/examples/gr1_nut_pouring/inference/outputs_lag2/right_1000",
+      "selection_json": "/llm_jzm/mt/openpi/examples/gr1_nut_pouring/inference/outputs_lag2/selection_right_seed123.json"
+    },
+    {
+      "name": "right",
+      "policy_config": "pi05_gr1_nut_pouring_right",
+      "checkpoint_dir": "/llm_jzm/mt/openpi/checkpoints/pi05_gr1_nut_pouring_right/gr1_right_full_2gpu_02_01_final_step/2000",
+      "dataset_dir": "/llm_jzm/mt/data/gr1_nut_pouring_right_lerobot_test",
+      "out_dir": "/llm_jzm/mt/openpi/examples/gr1_nut_pouring/inference/outputs_lag2/right_2000",
+      "selection_json": "/llm_jzm/mt/openpi/examples/gr1_nut_pouring/inference/outputs_lag2/selection_right_seed123.json"
+    },
+    {
+      "name": "right",
+      "policy_config": "pi05_gr1_nut_pouring_right",
+      "checkpoint_dir": "/llm_jzm/mt/openpi/checkpoints/pi05_gr1_nut_pouring_right/gr1_right_full_2gpu_02_01_final_step/3000",
+      "dataset_dir": "/llm_jzm/mt/data/gr1_nut_pouring_right_lerobot_test",
+      "out_dir": "/llm_jzm/mt/openpi/examples/gr1_nut_pouring/inference/outputs_lag2/right_3000",
+      "selection_json": "/llm_jzm/mt/openpi/examples/gr1_nut_pouring/inference/outputs_lag2/selection_right_seed123.json"
+    },
+    {
+      "name": "right",
+      "policy_config": "pi05_gr1_nut_pouring_right",
+      "checkpoint_dir": "/llm_jzm/mt/openpi/checkpoints/pi05_gr1_nut_pouring_right/gr1_right_full_2gpu_02_01_final_step/4000",
+      "dataset_dir": "/llm_jzm/mt/data/gr1_nut_pouring_right_lerobot_test",
+      "out_dir": "/llm_jzm/mt/openpi/examples/gr1_nut_pouring/inference/outputs_lag2/right_4000",
+      "selection_json": "/llm_jzm/mt/openpi/examples/gr1_nut_pouring/inference/outputs_lag2/selection_right_seed123.json"
+    },
+    {
+      "name": "right",
+      "policy_config": "pi05_gr1_nut_pouring_right",
+      "checkpoint_dir": "/llm_jzm/mt/openpi/checkpoints/pi05_gr1_nut_pouring_right/gr1_right_full_2gpu_02_01_final_step/4999",
+      "dataset_dir": "/llm_jzm/mt/data/gr1_nut_pouring_right_lerobot_test",
+      "out_dir": "/llm_jzm/mt/openpi/examples/gr1_nut_pouring/inference/outputs_lag2/right_4999",
+      "selection_json": "/llm_jzm/mt/openpi/examples/gr1_nut_pouring/inference/outputs_lag2/selection_right_seed123.json"
+    }
+  ]
+}
