@@ -1,7 +1,0 @@
-{"time":"2026-02-01T11:49:57.327364043+08:00","level":"INFO","msg":"stream: starting","core version":"0.19.11","symlink path":"/llm_jzm/mt/openpi/wandb/run-20260201_114957-v611qi1q/logs/debug-core.log"}
-{"time":"2026-02-01T11:49:59.008303065+08:00","level":"INFO","msg":"created new stream","id":"v611qi1q"}
-{"time":"2026-02-01T11:49:59.008388062+08:00","level":"INFO","msg":"stream: started","id":"v611qi1q"}
-{"time":"2026-02-01T11:49:59.008430912+08:00","level":"INFO","msg":"handler: started","stream_id":"v611qi1q"}
-{"time":"2026-02-01T11:49:59.008423566+08:00","level":"INFO","msg":"writer: Do: started","stream_id":"v611qi1q"}
-{"time":"2026-02-01T11:49:59.008457051+08:00","level":"INFO","msg":"sender: started","stream_id":"v611qi1q"}
-{"time":"2026-02-01T11:49:59.677603474+08:00","level":"INFO","msg":"Starting system monitor"}

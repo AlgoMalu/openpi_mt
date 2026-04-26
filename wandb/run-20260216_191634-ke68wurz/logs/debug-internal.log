@@ -1,7 +1,0 @@
-{"time":"2026-02-16T19:16:34.30134776+08:00","level":"INFO","msg":"stream: starting","core version":"0.19.11","symlink path":"/llm_jzm/mt/openpi/wandb/run-20260216_191634-ke68wurz/logs/debug-core.log"}
-{"time":"2026-02-16T19:16:35.603108318+08:00","level":"INFO","msg":"created new stream","id":"ke68wurz"}
-{"time":"2026-02-16T19:16:35.603193662+08:00","level":"INFO","msg":"stream: started","id":"ke68wurz"}
-{"time":"2026-02-16T19:16:35.603224671+08:00","level":"INFO","msg":"sender: started","stream_id":"ke68wurz"}
-{"time":"2026-02-16T19:16:35.603280607+08:00","level":"INFO","msg":"handler: started","stream_id":"ke68wurz"}
-{"time":"2026-02-16T19:16:35.603214321+08:00","level":"INFO","msg":"writer: Do: started","stream_id":"ke68wurz"}
-{"time":"2026-02-16T19:16:36.185363141+08:00","level":"INFO","msg":"Starting system monitor"}
